@@ -6,7 +6,7 @@
   "markdown.extension.list.indentationSize": "inherit",
   "[markdown]": {
     "editor.formatOnSave": true,
-    "editor.tabSize": 4,
+    "editor.tabSize": 2,
   },
   "cSpell.words": [
     "ASTERES",
