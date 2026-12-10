@@ -1,0 +1,10 @@
+#
+# Copyright 2025-2026 Scott Gigawatt
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+# requirements.txt: Pin the wiki generator and its theme package.
+#
+
+zensical==0.1.6
+zensical-ui==0.0.45

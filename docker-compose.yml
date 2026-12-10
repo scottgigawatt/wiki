@@ -1,56 +1,41 @@
----
 #
-# docker-compose.yml: This wiki contains a Docker Compose configuration tailored for Synology NAS environments.
+# Copyright 2025-2026 Scott Gigawatt
 #
-# Tools Included:
-#   - Material for MkDocs: Generates static documentation from Markdown files with Material theme.
+# SPDX-License-Identifier: Apache-2.0
 #
-# For more information about Material for MkDocs, visit: https://squidfunk.github.io/mkdocs-material/
+# docker-compose.yml: Run the Celestial Codex authoring server on Docker or Synology.
 #
 
 #
-# Docker Compose version on the target system
-#
-version: "2.20"
-
-#
-# Define the services section
+# Bind public site sources read-only so preview writes stay inside the container.
 #
 services:
-  #
-  # Define the 'mkdocs-material' service
-  #
-  mkdocs-material:
-    # Docker image build and container information
-    image: ${MKDOCS_IMAGE}:${MKDOCS_TAG}               # Set build image name and tag
-    build:                                             # Build to install additional plugins
-      context: docker                                  # Docker build context
-      dockerfile: Dockerfile                           # Dockerfile to use for the build
-      args:                                            # Build arguments passed to Dockerfile
-        MKDOCS_TAG: ${MKDOCS_TAG}                      # Specify FROM base image tag as a build argument
-    container_name: mkdocs-material-${MKDOCS_TAG}      # Append Docker image tag to container name
-    restart: unless-stopped                            # Restart the container unless explicitly stopped
-    network_mode: bridge                               # Use the default bridge network
-    hostname: mkdocs-material                          # Set the container hostname
-    labels:                                            # Add container labels
-      - "com.centurylinklabs.watchtower.enable=false"  # Exclude from Watchtower as this image is local
-
-    # Define resource limits
-    mem_limit: ${MKDOCS_MEM_LIMIT}
-    cpu_shares: ${MKDOCS_CPU_SHARES}
-
-    # Enable interactive terminal for the container
-    stdin_open: true
-    tty: true
-
-    # Define the host and container ports
+  zensical:
+    image: ${ZENSICAL_IMAGE:-scottgigawatt/wiki-zensical}:${ZENSICAL_TAG:-local}
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    labels:
+      com.centurylinklabs.watchtower.enable: "false"
+    mem_limit: ${ZENSICAL_MEM_LIMIT:-8G}
+    cpu_shares: ${ZENSICAL_CPU_SHARES:-2048}
     ports:
-      - ${MKDOCS_PORT}:8000
-
-    # Define the container environment
-    environment:
-      - MKDOCS_GH_TOKEN=${MKDOCS_GH_TOKEN}  # GitHub access token for API calls
-
-    # Mount host directories into the container
+      - "${ZENSICAL_PORT:-8800}:8000"
     volumes:
-      - ${HOST_WIKI_PATH}:/docs:rw  # Mount docs directory
+      - type: bind
+        source: ${HOST_WIKI_PATH:-.}/docs
+        target: /docs/docs
+        read_only: true
+      - type: bind
+        source: ${HOST_WIKI_PATH:-.}/overrides
+        target: /docs/overrides
+        read_only: true
+      - type: bind
+        source: ${HOST_WIKI_PATH:-.}/zensical.toml
+        target: /docs/zensical.toml
+        read_only: true

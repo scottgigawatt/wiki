@@ -32,7 +32,7 @@ Your go-to guide for setting up and configuring a Synology NAS, with a special f
 
 A treasure trove of custom scripts for automation, system management, and utilities. Simplify tasks across different platforms and environments with these handy scripts.
 
-- [Unleash the Terminal Gremlins](custom-scripts-repository.md) 🧙‍♂️💻
+- [Unleash the Terminal Gremlins](scripts.md) 🧙‍♂️💻
 
 ## 🔄 Duplex
 
@@ -50,7 +50,7 @@ Embark on a journey of discovery with this distributed fractal explorer. Explore
 
 Enhance your Plex media libraries with custom subgenre posters and tailored configurations. Take your Plex experience to the next level with Kometa Configuration.
 
-- [Pimp Your Plex, Darling](kometa-configuration.md) 🎨💅
+- [Pimp Your Plex, Darling](kometa-config.md) 🎨💅
 
 ## 🪼 Jellyfin
 
@@ -86,7 +86,7 @@ Ahoy there! Privateerr be a Docker Compose configuration for buildin' Private In
 
 Manage your Docker containers effortlessly with Portainer on your Synology NAS. Simplified container management awaits you!
 
-- [Wrangle Thy Containers, Noble Sysadmin](portainer-for-synology.md) 🖥️🐙
+- [Wrangle Thy Containers, Noble Sysadmin](portainer.md) 🖥️🐙
 
 ## 🌈 Raytracer
 

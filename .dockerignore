@@ -1,0 +1,5 @@
+*
+!requirements.txt
+!docker/
+!docker/Dockerfile
+!docker/zensical-entrypoint.sh

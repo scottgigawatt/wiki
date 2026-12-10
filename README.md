@@ -24,13 +24,13 @@
 
 <hr />
 
-# Synology Wiki
+# Celestial Codex
 
-Welcome to the Synology Wiki! This repository serves as a centralized reference for my Synology setup and configuration, with a focus on Plex Media Server and various Plex maintenance utilities.
+Celestial Codex is a reference for my Synology setup, Plex Media Server, and the tools I build and use.
 
 ## Overview
 
-The documentation is built using [MkDocs](https://www.mkdocs.org) and the [MkDocs Material](https://squidfunk.github.io/mkdocs-material/) theme. It covers Synology setup, Plex configuration, and additional development projects available in my GitHub repository at [github.com/scottgigawatt](https://github.com/scottgigawatt).
+The [public wiki](https://scottgigawatt.github.io/wiki/) uses [Zensical Modern](https://zensical.org/) and runs on GitHub Pages.
 
 ## Authoring and Editing
 
@@ -45,37 +45,39 @@ Documents are stored in the `docs` directory of this repository. You can edit th
 
 ### Managing Navigation
 
-The left-hand navigation is defined in the `mkdocs.yml` file. To add a new menu item, edit the `nav` element in `mkdocs.yml`, ensuring proper indentation. Paths are relative to the `docs/` directory.
+Edit `project.nav` in `zensical.toml` to add or move a navigation entry. Paths are relative to `docs/`.
 
 ## Local Development
 
-### Using the Makefile
+### Preview with Python
 
-To build and start the webserver locally, follow these steps:
+With Python 3.15 installed, run the following from the checkout. Open <http://localhost:8000/wiki/> to preview changes, or run `make docs` to validate and generate the static site in `site/`.
 
-```bash
-# Clone the repository
-git clone git@github.com:scottgigawatt/wiki.git
-cd wiki
+```sh
+make docs-serve
+```
 
-# Start the local webserver
+### Preview with Docker or Synology
+
+With Docker Compose v2 on an amd64 or arm64 host, run the following from the checkout. Open <http://localhost:8800/wiki/> or use `make open` on macOS. Use `make logs` to follow the server and `make down` to stop it.
+
+```sh
 make start
 ```
 
-The local server will be running at <http://localhost:8800/scottgigawatt/wiki/>. You can access it in your browser. The server will live reload your changes as you edit files. If you're on macOS, you can use `make open` to open the site in your default browser automatically.
+For a Synology Container Manager project, clone the repository, create a project from its `docker-compose.yml`, and set `HOST_WIKI_PATH` to the checkout's absolute NAS path if needed. Use [`example.env`](example.env) for the available port and resource settings. The server live-reloads Markdown and reads the theme from the mounted public sources. Recreate the container after changing `zensical.toml`.
 
-## Managing the Project with DSM Container Manager
+If you already run the previous Docker preview, stop that project from its existing checkout before starting the new service on the same port. Carry forward any custom host port or resource limits through the new Zensical settings in [`example.env`](example.env).
 
-To import this project into DSM 7.2 Container Manager's Project feature:
+The Docker preview mounts public source files and omits Git author and revision metadata. Use a full checkout with `make docs-serve` to preview those fields.
 
-1. SSH into your Synology system.
-1. Clone this repository.
-1. In Container Manager, click **Project** then **Create**.
-1. Provide a title, e.g., **mkdocs-material**.
-1. Set the path to the cloned repository.
-1. Proceed through UI prompts to finish creating the project.
+## Publishing
 
-Refer to the official Synology documentation [here](https://kb.synology.com/en-id/DSM/help/ContainerManager/docker_project?version=7) for more on Container Manager Projects.
+1. In **Settings → Environments → github-pages**, add `main` to the allowed deployment branches.
+2. In **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**.
+3. Use **Actions → Publish Celestial Codex → Run workflow** on `main` if the first deployment did not start after the migration merged.
+
+The Pages workflow builds from full Git history and deploys only from `main`.
 
 ### Secure Access to Synology Applications
 
@@ -88,10 +90,6 @@ Use DSM 7 Reverse Proxy to configure secure access to Synology applications. Fol
 > 1. Navigate to the `Custom Header` tab.
 > 1. From the `Create` dropdown, select `WebSocket`.
 > 1. Save the changes to resolve the issue.
-
-## Environment Details
-
-Tested on Synology DS916+ running DSM 7.2, with Docker Compose version v2.20.
 
 ## License
 

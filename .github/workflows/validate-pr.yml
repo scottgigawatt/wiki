@@ -1,0 +1,43 @@
+#
+# Copyright 2025-2026 Scott Gigawatt
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+# validate-pr.yml: Validate the wiki site and Docker preview before merging.
+#
+
+name: Validate Celestial Codex
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7
+        with:
+          python-version: "3.15.3"
+          cache: pip
+      - run: 'python -m pip install --only-binary=:all: --requirement requirements.txt'
+      - run: zensical build --clean
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          persist-credentials: false
+      - run: docker compose --env-file example.env config --quiet
+      - run: docker compose --env-file example.env build
+      - run: docker compose --env-file example.env run --rm --no-deps zensical build --clean

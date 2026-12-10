@@ -1,32 +1,29 @@
 #
-# Dockerfile: Custom MkDocs Material Image with Additional Plugins
+# Copyright 2025-2026 Scott Gigawatt
 #
-# This Dockerfile builds a custom Docker image based on the mkdocs-material image from Squidfunk.
-# It adds additional MkDocs plugins that are not included in the base image provided by Squidfunk.
+# SPDX-License-Identifier: Apache-2.0
 #
-# For more details, refer to the official documentation:
-#  - https://squidfunk.github.io/mkdocs-material/getting-started/?h=docker#with-docker
+# Dockerfile: Build the Celestial Codex live-reload toolchain.
 #
 
-#
-# Set a default image tag that can be overridden using build args
-#
-ARG MKDOCS_TAG=latest
+ARG DOCS_PYTHON_TAG=3.15.3-slim-trixie@sha256:3d798c82cc312c95993cb79b1b22b02c838fc5fa6f43beb5cffe75d067cadc4e
+
+FROM python:${DOCS_PYTHON_TAG}
 
 #
-# Use the specified version of the mkdocs-material image
+# Install the same documentation tools as Pages and create an unprivileged workspace.
 #
-FROM squidfunk/mkdocs-material:${MKDOCS_TAG}
+COPY requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir --only-binary=:all: --requirement /tmp/requirements.txt && \
+    rm /tmp/requirements.txt && \
+    install -d -o 65532 -g 65532 /docs
 
 #
-# Install additional MkDocs plugins
+# Serve bind-mounted content. The work directory holds only the generated preview.
 #
-RUN pip install \
-    # Plugin for adding macros to MkDocs
-    mkdocs-macros-plugin \
-    # Plugin to show the last git revision date
-    mkdocs-git-revision-date-plugin \
-    # Localized version of the git revision date plugin
-    mkdocs-git-revision-date-localized-plugin \
-    # Plugin to show git committers for each page
-    mkdocs-git-committers-plugin-2
+COPY docker/zensical-entrypoint.sh /usr/local/bin/zensical-entrypoint
+WORKDIR /docs
+USER 65532:65532
+EXPOSE 8000
+ENTRYPOINT ["/usr/local/bin/zensical-entrypoint"]
+CMD ["serve", "--dev-addr", "0.0.0.0:8000"]

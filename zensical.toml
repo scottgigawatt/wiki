@@ -1,0 +1,215 @@
+#
+# Copyright 2025-2026 Scott Gigawatt
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+# zensical.toml: Configure the Celestial Codex documentation site.
+#
+
+#
+# Keep the published wiki prefix, page order, and existing article routes.
+#
+[project]
+site_name = "Celestial Codex"
+site_description = "Celestial Codex: Because the universe didn't come with footnotes."
+site_url = "https://scottgigawatt.github.io/wiki/"
+copyright = "Copyright &copy; 2025-2026 Scott Gigawatt"
+repo_name = "scottgigawatt/wiki"
+repo_url = "https://github.com/scottgigawatt/wiki"
+edit_uri = "edit/main/docs/"
+strict = true
+extra_css = ["assets/stylesheets/extra.css"]
+extra_javascript = [
+  "https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js",
+  "assets/javascripts/tablesort.js",
+]
+
+nav = [
+  { "Home" = "index.md" },
+  { "Getting started" = [
+    "general/index.md",
+    { "Using Zensical" = [
+      "mkdocs/index.md",
+      { "FAQ" = "mkdocs/faq.md" },
+    ] },
+  ] },
+  { "Reference" = [
+    "reference/index.md",
+    { "Synology" = [
+      { "Direct Ethernet Config" = "reference/synology/direct-ethernet-config.md" },
+      { "Entware Setup" = "reference/synology/entware-setup.md" },
+      { "Homebridge Setup" = "reference/synology/homebridge-setup.md" },
+    ] },
+  ] },
+  { "GitHub" = [
+    "github/index.md",
+    { "Projects" = [
+      "github/projects.md",
+      "github/boudoirr.md",
+      "github/calibre-web-automated.md",
+      "github/celestial-codex.md",
+      "github/duplex.md",
+      "github/fractal-explorer.md",
+      "github/jellyfin.md",
+      "github/kometa-config.md",
+      "github/ollama.md",
+      "github/paperless-ngx.md",
+      "github/plundarr.md",
+      "github/portainer.md",
+      "github/privateerr.md",
+      "github/raytracer.md",
+      "github/scripts.md",
+    ] },
+  ] },
+  { "Hosting" = [
+    "hosting/index.md",
+    { "Ultimate House Sitting Guide" = "hosting/ultimate-house-sitting-guide.md" },
+  ] },
+]
+
+#
+# Use Zensical Modern and the existing Celestial Codex artwork.
+#
+[project.theme]
+variant = "modern"
+language = "en"
+custom_dir = "overrides"
+font = false
+logo = "assets/images/banners/banner_light_3.png"
+favicon = "assets/images/favicon.ico"
+features = [
+  "content.action.copy",
+  "content.action.edit",
+  "content.action.view",
+  "content.code.annotate",
+  "content.code.copy",
+  "content.code.select",
+  "content.footnote.tooltips",
+  "content.tabs.link",
+  "content.tooltips",
+  "navigation.expand",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.instant",
+  "navigation.instant.prefetch",
+  "navigation.instant.progress",
+  "navigation.path",
+  "navigation.sections",
+  "navigation.tabs",
+  "navigation.tabs.sticky",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+  "search.share",
+  "toc.follow",
+]
+
+#
+# Use the existing repository glyph and a distinct tag icon for release links.
+#
+[project.theme.icon]
+repo = "fontawesome/brands/git-alt"
+
+#
+# Follow the system preference and let readers choose either palette manually.
+#
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "custom"
+accent = "custom"
+toggle.icon = "material/weather-night"
+toggle.name = "Switch to night sky"
+
+#
+# Use a deep violet palette for dark mode.
+#
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "custom"
+accent = "custom"
+toggle.icon = "material/white-balance-sunny"
+toggle.name = "Switch to dawn sky"
+
+#
+# Link to the maintainer, community, registry, releases, and existing contact.
+#
+[[project.extra.social]]
+icon = "fontawesome/brands/github"
+link = "https://github.com/scottgigawatt"
+name = "Scott Gigawatt on GitHub"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/discord"
+link = "https://discord.gg/BpEGzWwGYf"
+name = "Hades Discord community"
+
+[[project.extra.social]]
+icon = "fontawesome/brands/docker"
+link = "https://hub.docker.com/u/scottgigawatt"
+name = "Scott Gigawatt on Docker Hub"
+
+[[project.extra.social]]
+icon = "fontawesome/solid/tag"
+link = "https://github.com/scottgigawatt/wiki/releases"
+name = "Celestial Codex releases on GitHub"
+
+[[project.extra.social]]
+icon = "fontawesome/solid/envelope"
+link = "mailto:scottgigawatt@gmail.com"
+name = "Email Scott Gigawatt"
+
+#
+# Credit authors and co-authors without exposing their email addresses.
+#
+[project.plugins.git-authors]
+show_email_address = false
+add_co_authors = true
+
+#
+# Show creation and revision dates from the wiki's Git history.
+#
+[project.plugins.git-revision-date-localized]
+type = "date"
+enable_creation_date = true
+
+#
+# Export each article and keep public absolute links when copied.
+#
+[project.plugins.llmstxt.sections]
+"Getting started" = ["index.md", "general/*.md", "mkdocs/*.md"]
+"Synology reference" = ["reference/index.md", "reference/synology/*.md"]
+"Projects and hosting" = ["github/*.md", "hosting/*.md"]
+
+#
+# Preserve formatting, heading IDs, diagrams, inline icons, and code examples.
+#
+[project.markdown_extensions]
+"abbr" = {}
+"admonition" = {}
+"attr_list" = {}
+"def_list" = {}
+"footnotes" = {}
+"md_in_html" = {}
+"meta" = {}
+"tables" = {}
+"toc" = { permalink = true, separator = "-" }
+"pymdownx.caret" = {}
+"pymdownx.details" = {}
+"pymdownx.emoji" = { emoji_index = "zensical.extensions.emoji.twemoji", emoji_generator = "zensical.extensions.emoji.to_svg" }
+"pymdownx.highlight" = { anchor_linenums = true, line_spans = "__span", pygments_lang_class = true }
+"pymdownx.keys" = {}
+"pymdownx.magiclink" = {}
+"pymdownx.mark" = {}
+"pymdownx.quotes" = { callouts = true }
+"pymdownx.superfences" = { custom_fences = [{ name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" }] }
+"pymdownx.tabbed" = { alternate_style = true }
+"pymdownx.tasklist" = { custom_checkbox = true }
+"pymdownx.tilde" = {}
+
+#
+# Preview links to headings on the reference and authoring guides.
+#
+[[project.markdown_extensions."zensical.extensions.preview".configurations]]
+targets.include = ["reference/synology/*.md", "mkdocs/*.md"]
