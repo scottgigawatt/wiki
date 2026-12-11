@@ -7,13 +7,13 @@ icon: material/treasure-chest
 # ☠️ Plundarr
 
 Ahoy there! Welcome to **Plundarr**—where we hoist the Jolly Roger and sail the high seas of media automation! ⚓️
-These be the scripts and cron-powered sorcery that keep yer Plex shipshape without ye liftin' a finger.
+These be the scripts and cron-powered sorcery that keep yer Plex shipshape without ye lifting a finger.
 
-Whether ye be automatin' yer collections, cleanin' the barnacles off yer metadata, or runnin' nightly raids on stale watchlists, Plundarr's got ye covered like a kraken on a clipper.
+Whether ye be automating yer collections, cleaning the barnacles off yer metadata, or running nightly raids on stale watchlists, Plundarr's got ye covered like a kraken on a clipper.
 
 ## About this booty
 
-This here be a collection of custom scripts written in the sacred tongues of Python, Bash, and occasionally foul curses. They're designed to run on a schedule—daily, weekly, or whenever the tides be right—to keep yer media empire runnin' smoother than a barrel o' rum on Sunday.
+This here be a collection of custom scripts written in the sacred tongues of Python, Bash, and occasionally foul curses. They're designed to run on a schedule—daily, weekly, or whenever the tides be right—to keep yer media empire running smoother than a barrel o' rum on Sunday.
 
 You can fork the treasure or drop yer own doubloons at [GitHub](https://github.com/scottgigawatt/plundarr), matey.
 

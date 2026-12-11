@@ -1,0 +1,62 @@
+#
+# Copyright 2026 Scott Gigawatt
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+# codeql-actions.yml: Analyze Celestial Codex GitHub Actions source.
+#
+
+name: "Analyze Celestial Codex workflows"
+
+#
+# Inspect every change entering main, every resulting main commit, and any
+# manually requested security review.
+#
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  #
+  # Run CodeQL with the permissions needed to read workflow metadata and
+  # publish GitHub Actions findings to code scanning.
+  #
+  codeql-actions:
+    name: "Analyze GitHub Actions"
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      security-events: write
+
+    steps:
+      #
+      # Check out without retaining credentials before CodeQL inspects the
+      # repository's workflow definitions.
+      #
+      - name: "Check out source"
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          persist-credentials: false
+
+      - name: "Initialize CodeQL"
+        uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3  # v4
+        with:
+          languages: actions
+
+      #
+      # Analyze the initialized Actions database and keep its findings in
+      # a dedicated code-scanning category.
+      #
+      - name: "Publish CodeQL analysis"
+        uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3  # v4
+        with:
+          category: "/language:actions"

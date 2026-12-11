@@ -1,56 +1,31 @@
+//
+// Copyright 2026 Scott Gigawatt
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+// settings.json: Workspace formatting and spelling settings for Celestial Codex.
+//
+
 {
-  "markdownlint.config": {
-    "default": true,
-    "MD007": { "indent": 4 }
-  },
-  "markdown.extension.list.indentationSize": "inherit",
-  "[markdown]": {
-    "editor.formatOnSave": true,
-    "editor.tabSize": 2,
-  },
-  "cSpell.words": [
-    "ASTERES",
-    "autohide",
-    "Boudoirr",
-    "Bourgh",
-    "cheatsheet",
-    "Entware",
-    "Floaties",
-    "fontawesome",
-    "generatin",
-    "gentleperson",
-    "gitleaks",
-    "Gluetun",
-    "javascripts",
-    "jellyfin",
-    "Kometa",
-    "Kubota",
-    "linebreak",
-    "magiclink",
-    "materialx",
-    "mkdocs",
-    "ndeloof",
-    "Nemah",
-    "Netherfield",
-    "Ollama",
-    "OPDS",
-    "Pemberley",
-    "Plundarr",
-    "Privateerr",
-    "pymdownx",
-    "Radarr",
-    "Raytracer",
-    "rosé",
-    "scottgigawatt",
-    "Sonarr",
-    "splendour",
-    "superfences",
-    "tablesort",
-    "tasklist",
-    "twemoji",
-    "venv",
-    "Weruva",
-    "Yomu"
-],
-"makefile.configureOnOpen": false,
+    "files.encoding": "utf8",
+    "files.eol": "\n",
+    "files.insertFinalNewline": true,
+    "files.trimTrailingWhitespace": true,
+    "editor.detectIndentation": false,
+    "[markdown]": {
+        "editor.tabSize": 2,
+        "editor.formatOnSave": false,
+        "files.trimTrailingWhitespace": false
+    },
+    "[yaml][toml][css][html][javascript][typescript]": {
+        "editor.tabSize": 2
+    },
+    "[json][jsonc][shellscript][python][dockerfile]": {
+        "editor.tabSize": 4
+    },
+    "[makefile]": {
+        "editor.insertSpaces": false
+    },
+    "markdown.extension.list.indentationSize": "inherit",
+    "makefile.configureOnOpen": false
 }

@@ -7,7 +7,7 @@
  */
 
 [data-md-color-scheme="default"] {
-  --md-primary-fg-color: #312355;
+  --md-primary-fg-color: #533184;
   --md-primary-bg-color: #fff;
   --md-default-bg-color: #faf8ff;
   --md-accent-fg-color: #5d2bb2;
@@ -16,7 +16,7 @@
 
 [data-md-color-scheme="slate"] {
   --md-hue: 257;
-  --md-primary-fg-color: #201536;
+  --md-primary-fg-color: #dbc4ff;
   --md-primary-bg-color: #f9f1ff;
   --md-default-bg-color: #141021;
   --md-accent-fg-color: #d6b9ff;
@@ -33,4 +33,46 @@
 .md-header__button.md-logo img {
   width: auto;
   height: 1.6rem;
+}
+
+/* Give the home page a readable backdrop for the existing wordmark. */
+.md-typeset .celestial-home {
+  padding: clamp(1.5rem, 5vw, 4rem);
+  margin: 0 0 2rem;
+  color: #faf6ff;
+  text-align: center;
+  background: linear-gradient(130deg, #1d102ddf, #281f4deb),
+    url("../images/backgrounds/celestial-codex.webp") center / cover;
+  border: 1px solid #a385c680;
+  border-radius: 1rem;
+}
+
+.md-typeset .celestial-home h1 {
+  margin: 0;
+}
+
+.md-typeset .celestial-home img {
+  width: min(100%, 30rem);
+  height: auto;
+}
+
+.md-typeset .celestial-home nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: center;
+}
+
+.md-typeset .celestial-home a {
+  padding: 0.45rem 0.85rem;
+  color: #fdfaff;
+  background-color: #482e70;
+  border: 1px solid #bb94ec;
+  border-radius: 0.4rem;
+}
+
+.md-typeset .celestial-home a:hover,
+.md-typeset .celestial-home a:focus-visible {
+  color: #201536;
+  background-color: #efdeff;
 }

@@ -78,9 +78,9 @@ Plundarr be a collection of Docker Compose configurations to run a shipshape arr
 
 ## 🔒 Privateerr
 
-Ahoy there! Privateerr be a Docker Compose configuration for buildin' Private Internet Access manual connection scripts into a Docker image with the required WireGuard tools. It also be generatin' a configuration file for native WireGuard connections. Hoist the sails and set yer course for secure VPN connections, me hearties! 🔒
+Ahoy there! Privateerr be a Docker Compose configuration for building Private Internet Access manual connection scripts into a Docker image with the required WireGuard tools. It also be generating a configuration file for native WireGuard connections. Hoist the sails and set yer course for secure VPN connections, me hearties! 🔒
 
-- [Cloak Your Packets, Me Heartie](privateerr.md) 🔒⚓
+- [Cloak Your Packets, Me Hearty](privateerr.md) 🔒⚓
 
 ## 🖥️ Portainer for Synology
 

@@ -1,0 +1,15 @@
+//
+// Copyright 2026 Scott Gigawatt
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+// extensions.json: Recommended Celestial Codex editing tools.
+//
+
+{
+    "recommendations": [
+        "EditorConfig.EditorConfig",
+        "DavidAnson.vscode-markdownlint",
+        "streetsidesoftware.code-spell-checker"
+    ]
+}

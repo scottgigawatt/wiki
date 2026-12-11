@@ -7,7 +7,7 @@ icon: material/palette-swatch
 # 🎨 Kometa Config
 
 Custom Kometa configs for curating your Plex library like a masterpiece. 🎬✨
-This is less “just metadata” and more like your media library's personal stylist, interior decorator, and award-winning showrunner rolled into one.
+This is less “just metadata” and more like your media library's personal stylist, interior decorator, and award-winning show runner rolled into one.
 
 ## About this project
 

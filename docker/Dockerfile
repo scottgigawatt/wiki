@@ -14,7 +14,7 @@ FROM python:${DOCS_PYTHON_TAG}
 # Install the same documentation tools as Pages and create an unprivileged workspace.
 #
 COPY requirements.txt /tmp/requirements.txt
-RUN pip install --no-cache-dir --only-binary=:all: --requirement /tmp/requirements.txt && \
+RUN pip install --require-hashes --no-cache-dir --only-binary=:all: --requirement /tmp/requirements.txt && \
     rm /tmp/requirements.txt && \
     install -d -o 65532 -g 65532 /docs
 

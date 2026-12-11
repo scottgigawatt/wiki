@@ -37,7 +37,7 @@ Yours in bibliophilic affection,
 
 ## 🐄 A Lady's Guide to Taming the Kubota
 
-It is a truth universally acknowledged, that a Kubota (that is, a Kobo eReader of agricultural temperament) must be brought into civilised society through modest technical persuasion. While the native firmware frowns upon OPDS catalogs, one may outfit the Kubota with **KoReader**, a refined companion app that unlocks your Calibre Web Automated library with all due grace. 🐄📖
+It is a truth universally acknowledged, that a Kubota (that is, a Kobo eReader of agricultural temperament) must be brought into civilized society through modest technical persuasion. While the native firmware frowns upon OPDS catalogs, one may outfit the Kubota with **KoReader**, a refined companion app that unlocks your Calibre Web Automated library with all due grace. 🐄📖
 
 ### 🧵 Tailoring the KoReader Gown
 

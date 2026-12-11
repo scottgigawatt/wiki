@@ -18,8 +18,8 @@ Special thanks to [Marius Hosting](https://github.com/mariushosting) for guiding
 
 ## 🧰 Contents of the Tank
 
-| Tool        | Description                            | Reference                           |
-|-------------|----------------------------------------|-------------------------------------|
-| **Jellyfin**| Your own private streaming service     | [jellyfin.org](https://jellyfin.org/) |
+| Tool         | Description                        | Reference                             |
+| ------------ | ---------------------------------- | ------------------------------------- |
+| **Jellyfin** | Your own private streaming service | [jellyfin.org](https://jellyfin.org/) |
 
 > 🪼 Want more? See sibling projects like [Plundarr](https://github.com/scottgigawatt/plundarr) for metadata automation or [Boudoirr](https://github.com/scottgigawatt/boudoirr) for a... specialized tide pool.

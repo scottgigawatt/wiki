@@ -35,7 +35,7 @@ help:
 #
 $(DOCS_STAMP): requirements.txt
 	$(DOCS_PYTHON) -m venv "$(DOCS_VENV)"
-	"$(DOCS_BIN)/python" -m pip install --only-binary=:all: --requirement requirements.txt
+	"$(DOCS_BIN)/python" -m pip install --require-hashes --only-binary=:all: --requirement requirements.txt
 	@touch "$@"
 
 #

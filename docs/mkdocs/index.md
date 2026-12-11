@@ -13,9 +13,7 @@ icon: material/human-male-board-poll
 Documents are stored in the `docs` directory of this repository. You can edit them via the GitHub web UI or locally.
 
 - To edit documents using the GitHub web UI, click the pencil icon at the top right of the page, make your changes in Markdown, add a commit message, and click "Commit changes".
-- For a better authoring experience, use Visual Studio Code with recommended plugins:
-    - **[markdownlint](https://marketplace.visualstudio.com/items?itemName=DavidAnson.vscode-markdownlint)**: Checks for formatting issues.
-    - **[Markdown All in One](https://marketplace.visualstudio.com/items?itemName=yzhang.markdown-all-in-one)**: Offers shortcuts, table of contents generation, and enhanced preview features.
+- If you use VS Code, install the workspace's recommended extensions for Markdown formatting checks, spell checking, and shared indentation settings.
 
 ### 🗺️ Managing Navigation
 

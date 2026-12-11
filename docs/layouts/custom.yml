@@ -26,12 +26,12 @@
 definitions:
   # Background image
   - &background_image >-
-    {{ layout.background_image | x }}
+    {{layout.background_image | x}}
 
   # Background color (default: indigo)
   - &background_color >-
     {%- if layout.background_color -%}
-      {{ layout.background_color }}
+      {{layout.background_color}}
     {%- else -%}
       {%- set palette = config.theme.palette or {} -%}
       {%- if not palette is mapping -%}
@@ -68,7 +68,7 @@ definitions:
   # Text color (default: white)
   - &color >-
     {%- if layout.color -%}
-      {{ layout.color }}
+      {{layout.color}}
     {%- else -%}
       {%- set palette = config.theme.palette or {} -%}
       {%- if not palette is mapping -%}
@@ -105,9 +105,9 @@ definitions:
   # Font family (default: Roboto)
   - &font_family >-
     {%- if layout.font_family -%}
-      {{ layout.font_family }}
+      {{layout.font_family}}
     {%- elif config.theme.font is mapping -%}
-      {{ config.theme.font.get("text", "Roboto") }}
+      {{config.theme.font.get("text", "Roboto")}}
     {%- else -%}
       Roboto
     {%- endif -%}
@@ -115,53 +115,53 @@ definitions:
   # Font variant
   - &font_variant >-
     {%- if layout.font_variant -%}
-      {{ layout.font_variant }}
+      {{layout.font_variant}}
     {%- endif -%}
 
   # Site name
   - &site_name >-
-    {{ config.site_name }}
+    {{config.site_name}}
 
   # Page title
   - &page_title >-
     {%- if layout.title -%}
-      {{ layout.title }}
+      {{layout.title}}
     {%- else -%}
-      {{ page.meta.get("title", page.title) }}
+      {{page.meta.get("title", page.title)}}
     {%- endif -%}
 
   # Page title with site name
   - &page_title_with_site_name >-
     {%- if not page.is_homepage -%}
-      {{ page.meta.get("title", page.title) }} - {{ config.site_name }}
+      {{page.meta.get("title", page.title)}} - {{config.site_name}}
     {%- else -%}
-      {{ page.meta.get("title", page.title) }}
+      {{page.meta.get("title", page.title)}}
     {%- endif -%}
 
   # Page description
   - &page_description >-
     {%- if layout.description -%}
-      {{ layout.description }}
+      {{layout.description}}
     {%- else -%}
-      {{ page.meta.get("description", config.site_description) | x }}
+      {{page.meta.get("description", config.site_description) | x}}
     {%- endif -%}
 
   # Page icon
   - &page_icon >-
-    {{ page.meta.icon | x }}
+    {{page.meta.icon | x}}
 
   # Logo
   - &logo >-
     {%- if layout.logo -%}
-      {{ layout.logo }}
+      {{layout.logo}}
     {%- elif config.theme.logo -%}
-      {{ config.docs_dir }}/{{ config.theme.logo }}
+      {{config.docs_dir}}/{{config.theme.logo}}
     {%- endif -%}
 
   # Logo (icon)
   - &logo_icon >-
     {%- if not layout.logo and config.theme.icon -%}
-      {{ config.theme.icon.logo | x }}
+      {{config.theme.icon.logo | x}}
     {%- endif -%}
 
 # Meta tags
@@ -170,24 +170,24 @@ tags:
   og:type: website
   og:title: *page_title_with_site_name
   og:description: *page_description
-  og:image: "{{ image.url }}"
-  og:image:type: "{{ image.type }}"
-  og:image:width: "{{ image.width }}"
-  og:image:height: "{{ image.height }}"
-  og:url: "{{ page.canonical_url }}"
+  og:image: "{{image.url}}"
+  og:image:type: "{{image.type}}"
+  og:image:width: "{{image.width}}"
+  og:image:height: "{{image.height}}"
+  og:url: "{{page.canonical_url}}"
 
   # Twitter
   twitter:card: summary_large_image
   twitter:title: *page_title_with_site_name
   twitter:description: *page_description
-  twitter:image: "{{ image.url }}"
+  twitter:image: "{{image.url}}"
 
 # -----------------------------------------------------------------------------
 # Specification
 # -----------------------------------------------------------------------------
 
 # Card size and layers
-size: { width: 1200, height: 630 }
+size: {width: 1200, height: 630}
 layers:
   # Background
   - background:
@@ -195,15 +195,15 @@ layers:
       color: *background_color
 
   # Page icon
-  - size: { width: 630, height: 630 }
-    offset: { x: 800, y: 0 }
+  - size: {width: 630, height: 630}
+    offset: {x: 800, y: 0}
     icon:
       value: *page_icon
       color: "#FFFFFF20"
 
   # Logo
-  - size: { width: 64, height: 64 }
-    offset: { x: 64, y: 64 }
+  - size: {width: 64, height: 64}
+    offset: {x: 64, y: 64}
     background:
       image: *logo
     icon:
@@ -211,8 +211,8 @@ layers:
       color: *color
 
   # Site name
-  - size: { width: 768, height: 42 }
-    offset: { x: 160, y: 74 }
+  - size: {width: 768, height: 42}
+    offset: {x: 160, y: 74}
     typography:
       content: *site_name
       color: *color
@@ -222,8 +222,8 @@ layers:
         style: Bold
 
   # Page title
-  - size: { width: 864, height: 256 }
-    offset: { x: 62, y: 192 }
+  - size: {width: 864, height: 256}
+    offset: {x: 62, y: 192}
     typography:
       content: *page_title
       align: start
@@ -237,8 +237,8 @@ layers:
         style: Bold
 
   # Page description
-  - size: { width: 864, height: 64 }
-    offset: { x: 64, y: 512 }
+  - size: {width: 864, height: 64}
+    offset: {x: 64, y: 512}
     typography:
       content: *page_description
       align: start

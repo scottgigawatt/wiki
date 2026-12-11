@@ -39,7 +39,7 @@ Together, they let you go from flat to fabulous.
 
 ## Scene Crafting 🛠️
 
-Scenes are defined with precise control over world dimensions, camera viewpoint, and objects. Each entity has a code—like `13` for Sphere or `15` for Finite Plane—letting you sculpt your scene file like a poet with a punchcard.
+Scenes are defined with precise control over world dimensions, camera viewpoint, and objects. Each entity has a code—like `13` for Sphere or `15` for Finite Plane—letting you sculpt your scene file like a poet with a punch card.
 
 Need examples? Peek inside the [input](https://github.com/scottgigawatt/raytracer/tree/main/input) folder in the GitHub repo. Or browse [model.h](https://github.com/scottgigawatt/raytracer/blob/main/src/model.h) for the full cast of object codes.
 
