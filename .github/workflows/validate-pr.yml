@@ -6,7 +6,7 @@
 # validate-pr.yml: Validate the wiki site and Docker preview before merging.
 #
 
-name: Validate Celestial Codex
+name: ✨ Validate Celestial Codex pull requests
 
 on:
   pull_request:

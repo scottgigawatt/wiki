@@ -7,7 +7,7 @@
 #                     Celestial Codex images to GitHub Container Registry.
 #
 
-name: Publish the Celestial Codex image
+name: 🛰️ Build and publish the Celestial Codex image
 
 #
 # Publish images when deployable sources reach main, a release tag is created,

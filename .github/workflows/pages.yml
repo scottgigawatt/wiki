@@ -6,7 +6,7 @@
 # pages.yml: Publish documentation from the current stable release only.
 #
 
-name: 'Publish Celestial Codex'
+name: 🌌 Publish Celestial Codex documentation
 
 on:
   release:
