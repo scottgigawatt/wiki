@@ -19,12 +19,13 @@ permissions:
 # Keep prerelease events out of the stable queue so they cannot replace pending releases.
 #
 concurrency:
-  group: ${{ github.event.release.prerelease && format('github-pages-prerelease-{0}', github.run_id) || 'github-pages' }}
+  group: github-pages-${{ github.event.release.prerelease && github.run_id || 'stable' }}
   cancel-in-progress: false
 
 jobs:
   build:
-    if: '!github.event.release.prerelease'
+    name: Build the stable site
+    if: github.event.release.prerelease == false
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -59,7 +60,7 @@ jobs:
       #
       # The exact published manifest must belong to the source commit we render.
       #
-      - name: Verify the release tag
+      - name: Verify the annotated stable tag
         id: source
         env:
           RELEASE_TAG: ${{ steps.release.outputs.tag }}
@@ -78,19 +79,19 @@ jobs:
 
       - name: Wait for the matching GHCR image
         shell: bash
-        timeout-minutes: 17
+        timeout-minutes: 26
         env:
           RELEASE_TAG: ${{ steps.release.outputs.tag }}
           REVISION: ${{ steps.source.outputs.revision }}
         run: |
           image="ghcr.io/${GITHUB_REPOSITORY,,}:${RELEASE_TAG#v}"
-          for attempt in {1..60}; do
+          for attempt in {1..100}; do
               if docker buildx imagetools inspect "$image" --format '{{json .Image}}' 2>/dev/null |
                   jq -e --arg revision "$REVISION" \
                       '[.[] | .config.Labels["org.opencontainers.image.revision"]] | length > 0 and all(. == $revision)' >/dev/null; then
                   exit 0
               fi
-              printf 'Waiting for %s at %s (%s/60).\n' "$image" "$REVISION" "$attempt"
+              printf 'Waiting for %s at %s (%s/100).\n' "$image" "$REVISION" "$attempt"
               sleep 15
           done
           printf 'No matching manifest for %s. Rerun after that image publishes.\n' "$image" >&2
@@ -112,6 +113,7 @@ jobs:
           path: site
 
   deploy:
+    name: Deploy the stable site
     needs: build
     runs-on: ubuntu-latest
     outputs:
@@ -127,7 +129,7 @@ jobs:
       #
       # A newer stable release can become current while this artifact builds.
       #
-      - name: Confirm the artifact still matches the latest release
+      - name: Recheck the latest stable release
         id: current
         env:
           GH_TOKEN: ${{ github.token }}
