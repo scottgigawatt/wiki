@@ -6,7 +6,7 @@
 # codeql-actions.yml: Analyze Celestial Codex GitHub Actions source.
 #
 
-name: "Analyze Celestial Codex workflows"
+name: 🔭 Analyze Celestial Codex workflows
 
 #
 # Inspect every change entering main, every resulting main commit, and any

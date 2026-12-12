@@ -10,31 +10,31 @@
 #
 # Makefile target names.
 #
-ALL=all
-BUILD=build
-BUILD_DEPENDS=build-depends
-BUILD_PLATFORMS=build-platforms
-CHECK_ENV=check-env
-CLEAN_ARTIFACTS=clean-artifacts
-CONFIG=config
-DOWN=down
-ENV=env
-HELP=help
-LINT=lint
-LOGS=logs
-MARKDOWN=markdown
-PRINT_CONFIG=print-config
-PRINT_ENV=print-env
-RUN=run
-DOCS_SERVE=docs-serve
-DOCS=docs
-DOCS_PYTHON=docs-python
-DOCS_SERVE_PYTHON=docs-serve-python
-OPEN=open
-START=start
-STOP=stop
-UP=up
-UP_BUILD=up-build
+ALL               = all
+BUILD             = build
+BUILD_DEPENDS     = build-depends
+BUILD_PLATFORMS   = build-platforms
+CHECK_ENV         = check-env
+CLEAN_ARTIFACTS   = clean-artifacts
+CONFIG            = config
+DOWN              = down
+ENV               = env
+HELP              = help
+LINT              = lint
+LOGS              = logs
+MARKDOWN          = markdown
+PRINT_CONFIG      = print-config
+PRINT_ENV         = print-env
+RUN               = run
+DOCS_SERVE        = docs-serve
+DOCS              = docs
+DOCS_PYTHON       = docs-python
+DOCS_SERVE_PYTHON = docs-serve-python
+OPEN              = open
+START             = start
+STOP              = stop
+UP                = up
+UP_BUILD          = up-build
 
 TARGETS= \
 	$(ALL) \
@@ -67,9 +67,9 @@ TARGETS= \
 # Native Python rendering with the same toolchain as CI.
 #
 DOCS_PYTHON_BIN ?= python3.15
-DOCS_VENV       ?= .venv-docs
-DOCS_BIN        := $(DOCS_VENV)/bin
-DOCS_STAMP      := $(DOCS_VENV)/.installed
+DOCS_VENV      ?= .venv-docs
+DOCS_BIN       := $(DOCS_VENV)/bin
+DOCS_STAMP     := $(DOCS_VENV)/.installed
 
 #
 # Environment file paths.
@@ -97,14 +97,14 @@ COMPOSE_CONFIG_OPTIONS     ?=
 COMPOSE_ENV_OPTIONS        ?= --environment
 
 WIKI_SERVICE      ?= wiki
-AUTHORING_SERVICE          ?= authoring
-SITE_SERVICE               ?= site
+AUTHORING_SERVICE ?= authoring
+SITE_SERVICE      ?= site
 
 #
 # Static site and authoring settings passed to the Compose tool services.
 #
-SITE_OUTPUT_PATH    ?= site
-DOCS_AUTHOR_PORT    ?= $(if $(ZENSICAL_PORT),$(ZENSICAL_PORT),8800)
+SITE_OUTPUT_PATH ?= site
+DOCS_AUTHOR_PORT ?= $(if $(ZENSICAL_PORT),$(ZENSICAL_PORT),8800)
 
 #
 # Multi-architecture validation settings. Buildx remains responsible for this
@@ -139,8 +139,8 @@ DOCKER_COMPOSE := $(shell \
 #
 # Build and lint dependencies.
 #
-DEPENDENCIES=docker
-LINT_DEPENDENCIES=pre-commit
+DEPENDENCIES      = docker
+LINT_DEPENDENCIES = pre-commit
 
 #
 # Help line formatting function.
@@ -202,7 +202,7 @@ $(CHECK_ENV):
 #   $(BUILD_DEPENDS) - Ensure Docker and Docker Compose are installed.
 #
 $(BUILD): $(BUILD_DEPENDS)
-	@echo "\nBuilding the Celestial Codex image. ⚒️"
+	@echo "\nBuilding the Celestial Codex image."
 	$(DOCKER_COMPOSE) $(COMPOSE_PROJECT_OPTIONS) $(COMPOSE_BUILD_OPTIONS_FILE) build \
 		$(COMPOSE_BUILD_OPTIONS) \
 		$(WIKI_SERVICE)
@@ -214,7 +214,7 @@ $(BUILD): $(BUILD_DEPENDS)
 #   $(BUILD_DEPENDS) - Ensure Docker and Docker Compose are installed.
 #
 $(BUILD_PLATFORMS): $(BUILD_DEPENDS)
-	@echo "\nVerifying multi-architecture builds for amd64, arm64, and arm/v7. 🧭"
+	@echo "\nVerifying multi-architecture builds for amd64, arm64, and arm/v7."
 	@set -a; \
 	. "$(abspath $(COMPOSE_ENV_FILE))"; \
 	set +a; \
@@ -234,7 +234,7 @@ $(BUILD_PLATFORMS): $(BUILD_DEPENDS)
 #   $(BUILD_DEPENDS) - Ensure Docker and Docker Compose are installed.
 #
 $(DOCS): $(BUILD_DEPENDS)
-	@echo "\nRendering the static Celestial Codex site. 🗺️"
+	@echo "\nRendering the static Celestial Codex site."
 	@mkdir -p -- "$(SITE_OUTPUT_PATH)"
 	SITE_OUTPUT_PATH="$(SITE_OUTPUT_PATH)" DOCS_UID="$$(id -u)" DOCS_GID="$$(id -g)" \
 		$(DOCKER_COMPOSE) $(COMPOSE_AUTHOR_OPTIONS) run \
@@ -289,7 +289,7 @@ $(CLEAN_ARTIFACTS):
 #   $(BUILD_DEPENDS) - Ensure Docker and Docker Compose are installed.
 #
 $(DOCS_SERVE): $(BUILD_DEPENDS)
-	@echo "\nStarting the authoring server on port $(DOCS_AUTHOR_PORT). 📚"
+	@echo "\nStarting the authoring server on port $(DOCS_AUTHOR_PORT)."
 	DOCS_AUTHOR_PORT=$(DOCS_AUTHOR_PORT) \
 		$(DOCKER_COMPOSE) $(COMPOSE_AUTHOR_OPTIONS) run \
 		$(COMPOSE_AUTHOR_RUN_OPTIONS) \
@@ -299,7 +299,7 @@ $(DOCS_SERVE): $(BUILD_DEPENDS)
 # $(MARKDOWN): Lint every Markdown document with the repository rules.
 #
 $(MARKDOWN):
-	@echo "\nLinting Markdown files. 📝"
+	@echo "\nLinting Markdown files."
 	$(foreach exe,$(LINT_DEPENDENCIES), \
 		$(if $(shell which $(exe) 2> /dev/null),,$(error "No $(exe) in PATH")))
 	pre-commit run markdownlint-cli2 --all-files
@@ -308,7 +308,7 @@ $(MARKDOWN):
 # $(LINT): Run all repository lint and policy checks.
 #
 $(LINT):
-	@echo "\nRunning repository validation hooks. 🔎"
+	@echo "\nRunning repository validation hooks."
 	$(foreach exe,$(LINT_DEPENDENCIES), \
 		$(if $(shell which $(exe) 2> /dev/null),,$(error "No $(exe) in PATH")))
 	pre-commit run --all-files
@@ -388,7 +388,7 @@ $(UP_BUILD): $(BUILD)
 #   $(CHECK_ENV) - Ensure the deployment environment file exists.
 #
 $(DOWN): $(BUILD_DEPENDS) $(CHECK_ENV)
-	@echo "\nStopping the Celestial Codex Compose stack. ⚓"
+	@echo "\nStopping the Celestial Codex Compose stack."
 	$(DOCKER_COMPOSE) $(COMPOSE_PROJECT_OPTIONS) down \
 		$(COMPOSE_DOWN_OPTIONS)
 
@@ -400,7 +400,7 @@ $(DOWN): $(BUILD_DEPENDS) $(CHECK_ENV)
 #   $(CHECK_ENV) - Ensure the deployment environment file exists.
 #
 $(LOGS): $(BUILD_DEPENDS) $(CHECK_ENV)
-	@echo "\nShowing Celestial Codex logs. 🔎"
+	@echo "\nShowing Celestial Codex logs."
 	$(DOCKER_COMPOSE) $(COMPOSE_PROJECT_OPTIONS) logs \
 		$(COMPOSE_LOGS_OPTIONS) \
 		$(WIKI_SERVICE)
@@ -442,7 +442,7 @@ $(HELP):
 # Compatibility aliases for established command names.
 #
 # Dependencies:
-#   $(RUN) - Build and start the production Compose stack.
+#   $(RUN) - Pull and start the published runtime.
 #   $(DOWN) - Stop and remove the complete Compose stack.
 #
 $(START): $(RUN)
