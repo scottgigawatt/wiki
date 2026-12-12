@@ -11,8 +11,6 @@ name: Validate Celestial Codex
 on:
   pull_request:
     branches: [main]
-  push:
-    branches: [main]
 
 concurrency:
   group: validate-wiki-${{ github.event.pull_request.number || github.ref }}

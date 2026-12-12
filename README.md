@@ -86,7 +86,7 @@ With Docker and Compose installed, copy `example.env` to `.env` if `.env` does n
 make up
 ```
 
-The Compose runtime pulls `ghcr.io/scottgigawatt/wiki:latest` by default and serves the site at <http://localhost:8800/wiki/>. Use `make up-build` to run a separate local image. The runtime is unprivileged, uses a read-only filesystem with a temporary directory, and supports amd64, arm64, and ARMv7. Use an amd64 or arm64 builder for local rendering. Use `make docs` for a source-only static export.
+The Compose runtime pulls `ghcr.io/scottgigawatt/wiki:latest` by default and serves the site at <http://localhost:8800/wiki/>. Use `make up-build` to run a separate local image. Before the first stable release, use the local build or select `WIKI_TAG=edge` after GHCR publication. The runtime is unprivileged, uses a read-only filesystem with a temporary directory, and supports amd64, arm64, and ARMv7. Use an amd64 or arm64 builder for local rendering. Use `make docs` for a source-only static export.
 
 ## Publishing
 

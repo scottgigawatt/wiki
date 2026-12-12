@@ -165,6 +165,7 @@ jobs:
           images: ${{ env.WIKI_IMAGE_REF }}
           labels: |
             org.opencontainers.image.description=${{ steps.read-image.outputs.description }}
+            org.opencontainers.image.revision=${{ steps.source.outputs.revision }}
           flavor: |
             latest=auto
           tags: |
