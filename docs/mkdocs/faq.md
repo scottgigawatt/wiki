@@ -1,10 +1,8 @@
 ---
-title: FAQ — MkDocs
-description: Answers to frequently asked MkDocs questions.
+title: Authoring FAQ
+description: Common questions about editing the wiki.
 icon: material/frequently-asked-questions
 ---
-
-Here's a collection of Frequently Asked Questions regarding MkDocs.
 
 ## 🔍 Why Aren't My Nested List Items Rendering?
 

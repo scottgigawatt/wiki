@@ -1,10 +1,10 @@
 ---
-title: MkDocs Guidance
-description: Guidance for using MkDocs and the MkDocs Material theme.
+title: Zensical authoring guide
+description: Edit, preview, and validate the Celestial Codex.
 icon: material/human-male-board-poll
 ---
 
-[MkDocs](https://www.mkdocs.org/) is a static site generator that converts Markdown documents into HTML, hosted using [GitHub Pages](https://pages.github.com/). We use the [MkDocs Material Theme](https://squidfunk.github.io/mkdocs-material/) for additional styling and usability features.
+[Zensical](https://zensical.org/) builds this wiki from Markdown and publishes it through GitHub Pages.
 
 ## ✏️ Authoring and Editing
 
@@ -13,31 +13,29 @@ icon: material/human-male-board-poll
 Documents are stored in the `docs` directory of this repository. You can edit them via the GitHub web UI or locally.
 
 - To edit documents using the GitHub web UI, click the pencil icon at the top right of the page, make your changes in Markdown, add a commit message, and click "Commit changes".
-- For a better authoring experience, use Visual Studio Code with recommended plugins:
-    - **[markdownlint](https://marketplace.visualstudio.com/items?itemName=DavidAnson.vscode-markdownlint)**: Checks for formatting issues.
-    - **[Markdown All in One](https://marketplace.visualstudio.com/items?itemName=yzhang.markdown-all-in-one)**: Offers shortcuts, table of contents generation, and enhanced preview features.
+- If you use VS Code, install the workspace's recommended extensions for Markdown formatting checks, spell checking, and shared indentation settings.
 
 ### 🗺️ Managing Navigation
 
-The left-hand navigation is defined in the `mkdocs.yml` file. To add a new menu item, edit the `nav` element in `mkdocs.yml`, ensuring proper indentation. Paths are relative to the `docs/` directory.
+Edit `project.nav` in `zensical.toml` to add or move a menu entry. Paths are relative to `docs/`.
 
 ## 💻 Local Development
 
 ### ⚙️ Using the Makefile
 
-To build and start the webserver locally, follow these steps:
+With Python 3.15 installed, run the following from your checkout and open <http://localhost:8000/wiki/>.
 
-```bash
-# Clone the repository
-git clone git@github.com:scottgigawatt/wiki.git
-cd wiki
-
-# Start the local webserver
-make start
+```sh
+make docs-serve-python
 ```
 
-!!! info
-    The local server will be running at <http://localhost:8800/>. You can access it in your browser. The server will live reload your changes as you edit files. If you're on macOS, you can use `make open` to open the site in your default browser automatically.
+With Docker Compose v2, run the following and open <http://localhost:8800/wiki/>.
+
+```sh
+make docs-serve
+```
+
+Run `make docs` before submitting a change to check internal links and render the static site in `site/`.
 
 ## 🛠️ Tips and Tricks
 
@@ -45,14 +43,6 @@ make start
 
 To include images, paste them into a GitHub issue to get a URL, then use that URL in your Markdown document.
 
-### 🔧 MkDocs Macros
+### 🔧 Code examples with braces { #mkdocs-macros }
 
-We use the [mkdocs-macros](https://mkdocs-macros-plugin.readthedocs.io/en/latest/) plugin. If you encounter issues with fenced code and curly braces, disable macros for that page by adding:
-
-```yaml
----
-ignore_macros: true
----
-```
-
-For more information, see [How to prevent accidental interpretation of "Jinja-like" statements](https://mkdocs-macros-plugin.readthedocs.io/en/latest/advanced/#how-to-prevent-accidental-interpretation-of-jinja-like-statements).
+Put commands and configuration samples in a fenced code block with a language label. Zensical preserves literal braces inside the block.

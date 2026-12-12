@@ -19,7 +19,7 @@ Because Doc said so! And because GitHub is the Hill Valley Clock Tower of open-s
 
 ## 📚 What You'll Find in the Lab
 
-- **Project Portals**: Step through a wormhole to projects ranging from AI chaos to raytraced beauty and questionable automation decisions.
+- **Project Portals**: Step through a wormhole to projects ranging from AI chaos to ray-traced beauty and questionable automation decisions.
 - **Time Circuits**: Immaculately documented guides and READMEs so you don't blow up the flux capacitor trying to run something.
 - **Community Shenanigans**: Got a pull request? A burning question? A theory about alternate coding timelines? Hop on in, we take all kinds here.
 

@@ -1,0 +1,15 @@
+#
+# Copyright 2026 Scott Gigawatt
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+# .markdownlint-cli2.yaml: Markdown style and file selection for public wiki
+#                          content and repository documentation.
+#
+
+globs:
+  - "**/*.md"
+  - "#site/**"
+  - "#.git/**"
+
+gitignore: true

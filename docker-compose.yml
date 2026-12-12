@@ -1,56 +1,82 @@
----
 #
-# docker-compose.yml: This wiki contains a Docker Compose configuration tailored for Synology NAS environments.
+# Copyright 2026 Scott Gigawatt
 #
-# Tools Included:
-#   - Material for MkDocs: Generates static documentation from Markdown files with Material theme.
+# SPDX-License-Identifier: Apache-2.0
 #
-# For more information about Material for MkDocs, visit: https://squidfunk.github.io/mkdocs-material/
+# docker-compose.yml: Run the published Celestial Codex static site from GHCR.
 #
 
 #
-# Docker Compose version on the target system
+# Labels for containers that should not be updated unattended by Watchtower.
 #
-version: "2.20"
+# Celestial Codex serves public documentation from a pinned image. Update it
+# intentionally after checking release notes and the rendered site.
+#
+x-disable-watchtower-updates: &disable-watchtower-updates  # Disable unattended Watchtower updates
+  - "com.centurylinklabs.watchtower.enable=false"          # Require intentional updates for this container
 
 #
-# Define the services section
+# Setup default healthcheck timing settings.
+#
+x-default-healthcheck-settings: &default-healthcheck-settings  # YAML anchor for healthcheck settings
+  interval: ${DEFAULT_HEALTHCHECK_INTERVAL:-30s}                    # Run the check at this interval
+  timeout: ${DEFAULT_HEALTHCHECK_TIMEOUT:-5s}                      # Fail if it exceeds this duration
+  start_period: ${DEFAULT_HEALTHCHECK_START_PERIOD:-10s}            # Grace period before checks start
+  retries: ${DEFAULT_HEALTHCHECK_RETRIES:-3}                      # Mark as unhealthy after failures
+
+#
+# Setup default container log rotation settings.
+#
+x-default-logging: &default-logging  # YAML anchor for logging settings
+  driver: json-file                  # Use Docker's local JSON log driver
+  options:                           # Bound log growth on long-running hosts
+    max-file: "3"                    # Keep three rotated log files
+    max-size: 10m                    # Rotate each file after ten megabytes
+
+name: ${COMPOSE_PROJECT_NAME:-wiki}
+
+#
+# Define the services section.
 #
 services:
   #
-  # Define the 'mkdocs-material' service
+  # Configure the 'wiki' service to serve the generated static site.
   #
-  mkdocs-material:
-    # Docker image build and container information
-    image: ${MKDOCS_IMAGE}:${MKDOCS_TAG}               # Set build image name and tag
-    build:                                             # Build to install additional plugins
-      context: docker                                  # Docker build context
-      dockerfile: Dockerfile                           # Dockerfile to use for the build
-      args:                                            # Build arguments passed to Dockerfile
-        MKDOCS_TAG: ${MKDOCS_TAG}                      # Specify FROM base image tag as a build argument
-    container_name: mkdocs-material-${MKDOCS_TAG}      # Append Docker image tag to container name
-    restart: unless-stopped                            # Restart the container unless explicitly stopped
-    network_mode: bridge                               # Use the default bridge network
-    hostname: mkdocs-material                          # Set the container hostname
-    labels:                                            # Add container labels
-      - "com.centurylinklabs.watchtower.enable=false"  # Exclude from Watchtower as this image is local
+  wiki:
+    # Published image and container information
+    image: ${WIKI_IMAGE_REF:-ghcr.io/scottgigawatt/wiki}:${WIKI_TAG:-latest}  # Published GHCR image
+    restart: unless-stopped                                 # Restart after host reboots unless stopped
+    hostname: wiki                                 # Set the hostname inside the container
+    read_only: true                                         # Prevent writes to the container filesystem
 
-    # Define resource limits
-    mem_limit: ${MKDOCS_MEM_LIMIT}
-    cpu_shares: ${MKDOCS_CPU_SHARES}
+    # Drop privileges that are unnecessary for a static web server
+    security_opt:
+      - no-new-privileges:true  # Prevent processes from gaining new privileges
+    cap_drop:
+      - ALL  # Remove every Linux capability from the runtime
 
-    # Enable interactive terminal for the container
-    stdin_open: true
-    tty: true
+    # Provide the only writable runtime path as an in-memory filesystem
+    tmpfs:
+      - /tmp:size=16m,mode=1777  # Nginx temporary runtime files
 
-    # Define the host and container ports
+    # Publish the internal unprivileged web server port
     ports:
-      - ${MKDOCS_PORT}:8000
+      - "${WIKI_HOST_PORT:-8800}:8080"  # Configurable host port to the image's fixed HTTP port
 
-    # Define the container environment
-    environment:
-      - MKDOCS_GH_TOKEN=${MKDOCS_GH_TOKEN}  # GitHub access token for API calls
+    # Bound the resources used by the static site container
+    mem_limit: ${WIKI_MEM_LIMIT:-256m}    # Maximum container memory
+    cpu_shares: ${WIKI_CPU_SHARES:-512}  # Relative CPU scheduling weight
 
-    # Mount host directories into the container
-    volumes:
-      - ${HOST_WIKI_PATH}:/docs:rw  # Mount docs directory
+    # Apply update and log handling policies
+    labels: *disable-watchtower-updates  # Update the documentation image intentionally
+    logging: *default-logging            # Rotate the container's access and error logs
+
+    # Verify that the static web server responds from inside the container
+    healthcheck:
+      <<: *default-healthcheck-settings  # Pull in default healthcheck settings
+      test:                              # Request the dedicated health endpoint
+        - CMD
+        - wget
+        - --quiet
+        - --spider
+        - http://127.0.0.1:8080/healthz

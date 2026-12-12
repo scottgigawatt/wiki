@@ -32,7 +32,7 @@ Your go-to guide for setting up and configuring a Synology NAS, with a special f
 
 A treasure trove of custom scripts for automation, system management, and utilities. Simplify tasks across different platforms and environments with these handy scripts.
 
-- [Unleash the Terminal Gremlins](custom-scripts-repository.md) 🧙‍♂️💻
+- [Unleash the Terminal Gremlins](scripts.md) 🧙‍♂️💻
 
 ## 🔄 Duplex
 
@@ -50,7 +50,7 @@ Embark on a journey of discovery with this distributed fractal explorer. Explore
 
 Enhance your Plex media libraries with custom subgenre posters and tailored configurations. Take your Plex experience to the next level with Kometa Configuration.
 
-- [Pimp Your Plex, Darling](kometa-configuration.md) 🎨💅
+- [Pimp Your Plex, Darling](kometa-config.md) 🎨💅
 
 ## 🪼 Jellyfin
 
@@ -78,15 +78,15 @@ Plundarr be a collection of Docker Compose configurations to run a shipshape arr
 
 ## 🔒 Privateerr
 
-Ahoy there! Privateerr be a Docker Compose configuration for buildin' Private Internet Access manual connection scripts into a Docker image with the required WireGuard tools. It also be generatin' a configuration file for native WireGuard connections. Hoist the sails and set yer course for secure VPN connections, me hearties! 🔒
+Ahoy there! Privateerr be a Docker Compose configuration for building Private Internet Access manual connection scripts into a Docker image with the required WireGuard tools. It also be generating a configuration file for native WireGuard connections. Hoist the sails and set yer course for secure VPN connections, me hearties! 🔒
 
-- [Cloak Your Packets, Me Heartie](privateerr.md) 🔒⚓
+- [Cloak Your Packets, Me Hearty](privateerr.md) 🔒⚓
 
 ## 🖥️ Portainer for Synology
 
 Manage your Docker containers effortlessly with Portainer on your Synology NAS. Simplified container management awaits you!
 
-- [Wrangle Thy Containers, Noble Sysadmin](portainer-for-synology.md) 🖥️🐙
+- [Wrangle Thy Containers, Noble Sysadmin](portainer.md) 🖥️🐙
 
 ## 🌈 Raytracer
 

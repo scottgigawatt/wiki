@@ -1,3 +1,7 @@
+# Celestial Codex
+
+Celestial Codex is a reference for my Synology setup, Plex Media Server, and the tools I build and use.
+
 <hr />
 
 <p align="center">
@@ -24,62 +28,73 @@
 
 <hr />
 
-# Synology Wiki
-
-Welcome to the Synology Wiki! This repository serves as a centralized reference for my Synology setup and configuration, with a focus on Plex Media Server and various Plex maintenance utilities.
-
 ## Overview
 
-The documentation is built using [MkDocs](https://www.mkdocs.org) and the [MkDocs Material](https://squidfunk.github.io/mkdocs-material/) theme. It covers Synology setup, Plex configuration, and additional development projects available in my GitHub repository at [github.com/scottgigawatt](https://github.com/scottgigawatt).
+The [public wiki](https://scottgigawatt.github.io/wiki/) uses [Zensical Modern](https://zensical.org/) and runs on GitHub Pages.
 
-## Authoring and Editing
+## Authoring and editing
 
-### Editing Content
+### Editing content
 
 Documents are stored in the `docs` directory of this repository. You can edit them via the GitHub web UI or locally.
 
 - To edit documents using the GitHub web UI, click the pencil icon at the top right of the page, make your changes in Markdown, add a commit message, and click "Commit changes".
-- For a better authoring experience, use Visual Studio Code with recommended plugins:
-    - **[markdownlint](https://marketplace.visualstudio.com/items?itemName=DavidAnson.vscode-markdownlint)**: Checks for formatting issues.
-    - **[Markdown All in One](https://marketplace.visualstudio.com/items?itemName=yzhang.markdown-all-in-one)**: Offers shortcuts, table of contents generation, and enhanced preview features.
+- If you use VS Code, install the workspace's recommended extensions for EditorConfig, Markdown linting, and spell checking.
 
-### Managing Navigation
+Install [pre-commit](https://pre-commit.com/#install) and run the same checks used by pull request CI:
 
-The left-hand navigation is defined in the `mkdocs.yml` file. To add a new menu item, edit the `nav` element in `mkdocs.yml`, ensuring proper indentation. Paths are relative to the `docs/` directory.
-
-## Local Development
-
-### Using the Makefile
-
-To build and start the webserver locally, follow these steps:
-
-```bash
-# Clone the repository
-git clone git@github.com:scottgigawatt/wiki.git
-cd wiki
-
-# Start the local webserver
-make start
+```sh
+pre-commit install
+pre-commit run --all-files
 ```
 
-The local server will be running at <http://localhost:8800/scottgigawatt/wiki/>. You can access it in your browser. The server will live reload your changes as you edit files. If you're on macOS, you can use `make open` to open the site in your default browser automatically.
+Add genuine project vocabulary to [cspell.json](cspell.json) so editors and CI use the same dictionary.
 
-## Managing the Project with DSM Container Manager
+### Managing navigation
 
-To import this project into DSM 7.2 Container Manager's Project feature:
+Edit `project.nav` in `zensical.toml` to add or move a navigation entry. Paths are relative to `docs/`.
 
-1. SSH into your Synology system.
-1. Clone this repository.
-1. In Container Manager, click **Project** then **Create**.
-1. Provide a title, e.g., **mkdocs-material**.
-1. Set the path to the cloned repository.
-1. Proceed through UI prompts to finish creating the project.
+## Local development
 
-Refer to the official Synology documentation [here](https://kb.synology.com/en-id/DSM/help/ContainerManager/docker_project?version=7) for more on Container Manager Projects.
+### Preview with Python
 
-### Secure Access to Synology Applications
+With Python 3.15 installed, run the following from the checkout. Open <http://localhost:8000/wiki/> to preview changes, or run `make docs-python` to validate and generate the static site in `site/`.
 
-Use DSM 7 Reverse Proxy to configure secure access to Synology applications. Follow the guide [here](https://mariushosting.com/synology-how-to-use-reverse-proxy-on-dsm-7/) for DSM 7.
+```sh
+make docs-serve-python
+```
+
+### Preview with Docker or Synology
+
+With Docker Compose v2 on an amd64 or arm64 host, run the following from the checkout. Open <http://localhost:8800/wiki/> after the server starts. Stop the foreground preview with Ctrl+C. Set `DOCS_AUTHOR_PORT` if this port is in use.
+
+```sh
+make docs-serve
+```
+
+For a Synology Container Manager project, clone the repository, include `docker-compose.yml` and `docker-compose.build.yml` when running the `authoring` service, and set `HOST_WIKI_PATH` to the checkout's absolute NAS path if needed. Use [`example.env`](example.env) for the available port and resource settings. The server live-reloads Markdown and reads the theme from the mounted public sources. Recreate the container after changing `zensical.toml`.
+
+If you already run the previous Docker preview, stop that project from its existing checkout before starting the new service on the same port. Carry forward any custom host port or resource limits through the new Zensical settings in [`example.env`](example.env).
+
+The Docker preview mounts public source files and omits Git author and revision metadata. Use a full checkout with `make docs-serve-python` to preview those fields.
+
+## Run the published wiki
+
+With Docker and Compose installed, copy `example.env` to `.env` if `.env` does not already exist. Choose the version and host port in `.env`, then start the published image:
+
+```sh
+make up
+```
+
+The Compose runtime pulls `ghcr.io/scottgigawatt/wiki:latest` by default and serves the site at <http://localhost:8800/wiki/>. Use `make up-build` to run a separate local image. Before the first stable release, use the local build or select `WIKI_TAG=edge` after GHCR publication. The runtime is unprivileged, uses a read-only filesystem with a temporary directory, and supports amd64, arm64, and ARMv7. Use an amd64 or arm64 builder for local rendering. Use `make docs` for a source-only static export.
+
+## Publishing
+
+Main builds publish edge and commit-tagged GHCR images. An annotated stable tag on main publishes exact and minor version aliases plus latest. Publishing a stable GitHub release triggers Pages. The workflow picks the latest published release and waits for its matching GHCR manifest before deployment. Git history provides author credits and revision dates in the published builds.
+
+### Secure access to Synology applications
+
+Use DSM 7 Reverse Proxy to configure secure access to Synology applications. Follow the [Synology reverse proxy guide](https://mariushosting.com/synology-how-to-use-reverse-proxy-on-dsm-7/) for DSM 7.
 
 > **Note**: If you encounter "Socket closed" errors when accessing the DSM UI via reverse proxy and trying to open terminals for running containers, enable WebSocket for the reverse proxy record:
 >
@@ -89,13 +104,9 @@ Use DSM 7 Reverse Proxy to configure secure access to Synology applications. Fol
 > 1. From the `Create` dropdown, select `WebSocket`.
 > 1. Save the changes to resolve the issue.
 
-## Environment Details
-
-Tested on Synology DS916+ running DSM 7.2, with Docker Compose version v2.20.
-
 ## License
 
-This project is licensed under the Apache 2 License - see the [LICENSE](LICENSE) file for details.
+This project is licensed under the Apache License 2.0. See [LICENSE](LICENSE) for details.
 
 ---
 Contributions to improve the Synology Wiki are welcome. Please feel free to submit pull requests or provide feedback. Happy documenting!

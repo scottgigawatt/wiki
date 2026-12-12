@@ -1,0 +1,14 @@
+*
+!requirements.txt
+!zensical.toml
+!docker/
+!docker/Dockerfile
+!docker/nginx.conf
+!docker/zensical-entrypoint.sh
+!docker/publish-site.py
+!docs/
+!docs/**
+!overrides/
+!overrides/**
+docs/**/.DS_Store
+docs/**/psd/

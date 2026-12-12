@@ -1,0 +1,18 @@
+#
+# Copyright 2026 Scott Gigawatt
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+# .markdownlint.yaml: Markdown rules shared by editors and pre-commit.
+#
+
+default: true
+line-length: false
+no-inline-html: false
+first-line-h1: false
+list-marker-space: false
+code-block-style: false
+single-title:
+  front_matter_title: ""
+no-duplicate-heading:
+  siblings_only: true

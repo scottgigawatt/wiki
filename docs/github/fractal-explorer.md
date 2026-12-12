@@ -22,7 +22,7 @@ No setup steps here—just head to the [Fractal Explorer GitHub repo](https://gi
 
 You might also like:
 
-- [Ollama 🤖🧠](../ollama.md) — AI for your desktop, brainy and local.
-- [Raytracer 💡🖼️](../raytracer.md) — Old-school CG nostalgia meets real-time reflection.
+- [Ollama 🤖🧠](ollama.md) — AI for your desktop, brainy and local.
+- [Raytracer 💡🖼️](raytracer.md) — Old-school CG nostalgia meets real-time reflection.
 
 Brace yourself: once you start zooming, you may never stop. 🌀✨
