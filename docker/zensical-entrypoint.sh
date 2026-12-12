@@ -1,14 +1,15 @@
 #!/bin/sh
 
 #
-# Copyright 2025-2026 Scott Gigawatt
+# Copyright 2026 Scott Gigawatt
 #
 # SPDX-License-Identifier: Apache-2.0
 #
-# zensical-entrypoint.sh: Run Zensical against source-only mounts.
+# zensical-entrypoint.sh: Run the container doc toolchain with Git history when
+#                         the build context supplies it.
 #
-
-# Usage: zensical-entrypoint build|serve [Zensical options]
+# Usage: zensical-entrypoint.sh build|serve [Zensical options]
+#
 
 set -eu
 
@@ -16,12 +17,16 @@ command=$1
 shift
 
 #
-# The preview accepts public source mounts. Full Git history is available in Pages.
+# Source-only builds omit Git metadata so they can build from archives and
+# avoid mounting the operator's checkout and local environment.
 #
-sed '/^\[project\.plugins\.git-authors\]$/a\
+if ! git rev-parse --verify HEAD >/dev/null 2>&1; then
+    sed '/^\[project\.plugins\.git-authors\]$/a\
 enabled = false
 /^\[project\.plugins\.git-revision-date-localized\]$/a\
 enabled = false
-' zensical.toml > .zensical-preview.toml
+' zensical.toml > .zensical-container.toml
+    set -- --config-file .zensical-container.toml "$@"
+fi
 
-exec zensical "$command" --config-file .zensical-preview.toml "$@"
+exec zensical "$command" "$@"

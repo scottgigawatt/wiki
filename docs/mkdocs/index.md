@@ -26,13 +26,13 @@ Edit `project.nav` in `zensical.toml` to add or move a menu entry. Paths are rel
 With Python 3.15 installed, run the following from your checkout and open <http://localhost:8000/wiki/>.
 
 ```sh
-make docs-serve
+make docs-serve-python
 ```
 
 With Docker Compose v2, run the following and open <http://localhost:8800/wiki/>.
 
 ```sh
-make start
+make docs-serve
 ```
 
 Run `make docs` before submitting a change to check internal links and render the static site in `site/`.

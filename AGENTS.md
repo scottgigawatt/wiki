@@ -16,7 +16,7 @@ Preserve the file header, explanatory comments, section order, and spacing when 
 
 ## Repository scope
 
-Celestial Codex is a public Zensical site published to GitHub Pages. Keep documentation in `docs/`, site configuration in `zensical.toml`, template overrides in `overrides/`, and preview tooling in `docker/`. Keep generated site files, caches, local environment files, credentials, and identifying diagnostic output out of commits.
+Celestial Codex is a public Zensical site published to GitHub Pages. Keep documentation in `docs/`, site configuration in `zensical.toml`, template overrides in `overrides/`, and container tooling in `docker/`. Keep generated site files, caches, local environment files, credentials, and identifying diagnostic output out of commits.
 
 ## Documentation and formatting
 
@@ -26,6 +26,10 @@ Use the checked-in Markdown rules and project spell-check dictionary. Add only r
 
 ## Build and review
 
-Run `pre-commit run --all-files` and `make docs` for site and tooling changes. For preview changes, inspect the Make or Compose command and validate with `docker compose --env-file example.env config --quiet` and a disposable preview build. Use full Git history to verify public author and revision metadata. Site and CI validation do not authorize publishing or changing repository settings.
+Run `pre-commit run --all-files`, `make docs`, and `make docs-python` for site and tooling changes. For preview changes, inspect the Make or Compose command and validate with `docker compose --env-file example.env config --quiet` and a disposable preview build. Use full Git history to verify public author and revision metadata. Site and CI validation do not authorize publishing or changing repository settings.
 
 Pin external GitHub Actions to commit SHAs with version comments. Keep default permissions read-only, isolate deployment privileges to the Pages deployment job, and keep pull request checks independent of secrets. Use Renovate for routine dependency updates and GitHub security advisories for security-only updates.
+
+Keep Docker deployment and authoring distinct. The base Compose file runs the published, unprivileged Alpine Nginx site without build tools or source mounts. The build overlay provides a separate local runtime, a live authoring preview, and a static export. Keep the amd64, arm64, and ARMv7 runtime manifests; build the Zensical site on a supported amd64 or arm64 builder.
+
+Keep GitHub Pages tied to the latest published stable release. A tagged source commit on main supplies both the exact GHCR manifest and the site artifact. Main builds may update the edge image without deploying Pages.

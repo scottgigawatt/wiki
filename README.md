@@ -58,29 +58,39 @@ Edit `project.nav` in `zensical.toml` to add or move a navigation entry. Paths a
 
 ### Preview with Python
 
-With Python 3.15 installed, run the following from the checkout. Open <http://localhost:8000/wiki/> to preview changes, or run `make docs` to validate and generate the static site in `site/`.
+With Python 3.15 installed, run the following from the checkout. Open <http://localhost:8000/wiki/> to preview changes, or run `make docs-python` to validate and generate the static site in `site/`.
+
+```sh
+make docs-serve-python
+```
+
+### Preview with Docker or Synology
+
+With Docker Compose v2 on an amd64 or arm64 host, run the following from the checkout. Open <http://localhost:8800/wiki/> after the server starts. Stop the foreground preview with Ctrl+C. Set `DOCS_AUTHOR_PORT` if this port is in use.
 
 ```sh
 make docs-serve
 ```
 
-### Preview with Docker or Synology
-
-With Docker Compose v2 on an amd64 or arm64 host, run the following from the checkout. Open <http://localhost:8800/wiki/> or use `make open` on macOS. Use `make logs` to follow the server and `make down` to stop it.
-
-```sh
-make start
-```
-
-For a Synology Container Manager project, clone the repository, create a project from its `docker-compose.yml`, and set `HOST_WIKI_PATH` to the checkout's absolute NAS path if needed. Use [`example.env`](example.env) for the available port and resource settings. The server live-reloads Markdown and reads the theme from the mounted public sources. Recreate the container after changing `zensical.toml`.
+For a Synology Container Manager project, clone the repository, include `docker-compose.yml` and `docker-compose.build.yml` when running the `authoring` service, and set `HOST_WIKI_PATH` to the checkout's absolute NAS path if needed. Use [`example.env`](example.env) for the available port and resource settings. The server live-reloads Markdown and reads the theme from the mounted public sources. Recreate the container after changing `zensical.toml`.
 
 If you already run the previous Docker preview, stop that project from its existing checkout before starting the new service on the same port. Carry forward any custom host port or resource limits through the new Zensical settings in [`example.env`](example.env).
 
-The Docker preview mounts public source files and omits Git author and revision metadata. Use a full checkout with `make docs-serve` to preview those fields.
+The Docker preview mounts public source files and omits Git author and revision metadata. Use a full checkout with `make docs-serve-python` to preview those fields.
+
+## Run the published wiki
+
+With Docker and Compose installed, copy `example.env` to `.env` if `.env` does not already exist. Choose the version and host port in `.env`, then start the published image:
+
+```sh
+make up
+```
+
+The Compose runtime pulls `ghcr.io/scottgigawatt/wiki:latest` by default and serves the site at <http://localhost:8800/wiki/>. Use `make up-build` to run a separate local image. The runtime is unprivileged, uses a read-only filesystem with a temporary directory, and supports amd64, arm64, and ARMv7. Use an amd64 or arm64 builder for local rendering. Use `make docs` for a source-only static export.
 
 ## Publishing
 
-GitHub Actions publishes the site from `main` to the `github-pages` environment. The Pages workflow checks out full Git history for author credits and revision dates. A merge that changes the site or its build configuration triggers deployment. To retry a deployment, use **Actions → Publish Celestial Codex → Run workflow** on `main`.
+Main builds publish edge and commit-tagged GHCR images. An annotated stable tag on main publishes exact and minor version aliases plus latest. Publishing a stable GitHub release triggers Pages. The workflow picks the latest published release and waits for its matching GHCR manifest before deployment. Git history provides author credits and revision dates in the published builds.
 
 ### Secure access to Synology applications
 

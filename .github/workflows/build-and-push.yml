@@ -1,0 +1,227 @@
+#
+# Copyright 2026 Scott Gigawatt
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+# build-and-push.yml: Scan, build, attest, and publish multi-platform
+#                     Celestial Codex images to GitHub Container Registry.
+#
+
+name: Publish the Celestial Codex image
+
+#
+# Publish images when deployable sources reach main, a release tag is created,
+# the weekly rebuild runs, or a maintainer starts the workflow manually.
+#
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*.*.*"
+    paths:
+      - "docs/**"
+      - "overrides/**"
+      - "docker/**"
+      - "docker-compose.yml"
+      - "docker-compose.build.yml"
+      - "zensical.toml"
+      - "requirements.txt"
+      - "Makefile"
+      - "example.env"
+      - ".github/workflows/build-and-push.yml"
+      - ".github/scripts/validate-release-tag.sh"
+  schedule:
+    - cron: "23 7 * * 1"
+  workflow_dispatch:
+
+#
+# Deny write access by default. The publishing job grants only the additional
+# permissions required to push packages and attach build attestations.
+#
+permissions:
+  contents: read
+
+#
+# Build, scan, and publish the production image for every supported platform.
+#
+jobs:
+  build-and-push:
+    name: "Pack the Wiki Cargo Hold 🧰"
+    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+      packages: write
+
+    #
+    # Shared registry, platform, and image settings for every build step.
+    #
+    env:
+      REGISTRY: ghcr.io
+      IMAGE_PLATFORMS: linux/amd64,linux/arm64,linux/arm/v7
+      WIKI_IMAGE_REF: ghcr.io/${{ github.repository }}
+
+    steps:
+      #
+      # Check out full history so annotated release tags can be verified
+      # against the main branch before any image is published.
+      #
+      - name: "Grab the Treasure Map 🗺️"
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Record the source commit
+        id: source
+        run: printf 'revision=%s\n' "$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: "Inspect the Release Chart 🧭"
+        id: release-validation
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+          REVISION: ${{ steps.source.outputs.revision }}
+        run: sh .github/scripts/validate-release-tag.sh "$RELEASE_TAG" "$REVISION"
+
+      #
+      # Configure emulation and Buildx for the published CPU platforms.
+      #
+      - name: "Summon Cross-Arch Cannons 🧨"
+        uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1  # v4
+
+      - name: "Sharpen the Build Axe 🪓"
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069  # v4.4.1
+
+      #
+      # Authenticate only after release validation succeeds. The token is
+      # scoped to this job and used only for GitHub Container Registry.
+      #
+      - name: "Board the GHCR Galleon 🔐"
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550  # v4.8.0
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      #
+      # Capture one UTC creation time for consistent image metadata across
+      # the local scan image and the published multi-platform image.
+      #
+      - name: "Ink the Build Scroll 📜"
+        id: build-scroll
+        run: echo "created=$(date -u +'%Y-%m-%dT%H:%M:%SZ')" >> "${GITHUB_OUTPUT}"
+
+      #
+      # Build one native image and scan it before publishing any manifest.
+      # High or critical fixed vulnerabilities fail the workflow.
+      #
+      - name: "Hammer a Local Inspection Hull ⚒️"
+        id: local-image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7
+        with:
+          context: .
+          build-contexts: |
+            git-history=.git
+          file: docker/Dockerfile
+          load: true
+          tags: ${{ env.WIKI_IMAGE_REF }}:scan
+          build-args: |
+            IMAGE_CREATED=${{ steps.build-scroll.outputs.created }}
+            IMAGE_REVISION=${{ steps.source.outputs.revision }}
+            IMAGE_VERSION=scan
+
+      - name: "Inspect the Wiki for Bilge Rot 🔍"
+        id: scan
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
+        with:
+          image-ref: ${{ env.WIKI_IMAGE_REF }}:scan
+          format: table
+          vuln-type: os,library
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: 1
+
+      #
+      # Use the Dockerfile label for both the platform images and the GHCR index.
+      #
+      - name: "Read the Celestial Codex cargo description 🏷️"
+        id: read-image
+        shell: bash
+        run: |
+          description=$(sed -n 's/^[[:space:]]*org\.opencontainers\.image\.description="\([^"]*\)".*/\1/p' docker/Dockerfile)
+          printf 'description=%s\n' "${description:?Missing Celestial Codex Dockerfile description}" >> "$GITHUB_OUTPUT"
+
+      #
+      # Generate branch, commit, and semantic-version tags from the event.
+      #
+      - name: "Chart Celestial Codex Tags 🗺️"
+        id: meta-image
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302  # v6
+        with:
+          images: ${{ env.WIKI_IMAGE_REF }}
+          labels: |
+            org.opencontainers.image.description=${{ steps.read-image.outputs.description }}
+          flavor: |
+            latest=auto
+          tags: |
+            type=edge,branch=main
+            type=sha,prefix=sha-
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+
+      #
+      # Publish the scanned source for every supported platform with OCI
+      # metadata, an SBOM, and BuildKit provenance.
+      #
+      - name: "Publish the Multi-Arch Wiki 🚢"
+        id: publish-image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7
+        with:
+          context: .
+          build-contexts: |
+            git-history=.git
+          file: docker/Dockerfile
+          platforms: ${{ env.IMAGE_PLATFORMS }}
+          push: true
+          tags: ${{ steps.meta-image.outputs.tags }}
+          labels: ${{ steps.meta-image.outputs.labels }}
+          annotations: |
+            index:org.opencontainers.image.title=Celestial Codex
+            index:org.opencontainers.image.description=${{ steps.read-image.outputs.description }}
+            index:org.opencontainers.image.revision=${{ steps.source.outputs.revision }}
+            index:org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            index:org.opencontainers.image.documentation=https://scottgigawatt.github.io/wiki/
+          build-args: |
+            IMAGE_CREATED=${{ steps.build-scroll.outputs.created }}
+            IMAGE_REVISION=${{ steps.source.outputs.revision }}
+            IMAGE_VERSION=${{ steps.meta-image.outputs.version }}
+          sbom: true
+          provenance: true
+
+      - name: "Check the Celestial Codex cargo description 🏷️"
+        env:
+          IMAGE_REF: ${{ env.WIKI_IMAGE_REF }}
+          IMAGE_DIGEST: ${{ steps.publish-image.outputs.digest }}
+          EXPECTED_DESCRIPTION: ${{ steps.read-image.outputs.description }}
+        shell: bash
+        run: |
+          docker buildx imagetools inspect "$IMAGE_REF@$IMAGE_DIGEST" --raw |
+            jq -e --arg expected "$EXPECTED_DESCRIPTION" '
+              ($expected | length > 0) and (.manifests | length > 0) and
+              .annotations["org.opencontainers.image.description"] == $expected'
+
+      #
+      # Attach GitHub provenance to the exact manifest digest that was
+      # pushed above so consumers can verify the published artifact.
+      #
+      - name: "Stamp the Provenance Scroll 🧾"
+        id: provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8  # v4
+        with:
+          subject-name: ${{ env.WIKI_IMAGE_REF }}
+          subject-digest: ${{ steps.publish-image.outputs.digest }}
+          push-to-registry: true

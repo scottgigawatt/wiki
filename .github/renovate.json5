@@ -32,11 +32,34 @@
     "labels": ["dependencies"],
     "assignees": ["scottgigawatt"],
     "enabledManagers": [
+        "custom.regex",
         "docker-compose",
         "dockerfile",
         "github-actions",
         "pip_requirements",
         "pre-commit"
+    ],
+    "customManagers": [
+        {
+            "customType": "regex",
+            "managerFilePatterns": ["/^example\\.env$/", "/^docker-compose\\.build\\.yml$/", "/^Makefile$/"],
+            "matchStrings": [
+                "\\$\\{DOCS_PYTHON_TAG:-(?<currentValue>[^@\\s}]+)@(?<currentDigest>sha256:[a-f0-9]+)\\}"
+            ],
+            "depNameTemplate": "python",
+            "datasourceTemplate": "docker",
+            "versioningTemplate": "docker"
+        },
+        {
+            "customType": "regex",
+            "managerFilePatterns": ["/^example\\.env$/", "/^docker-compose\\.build\\.yml$/", "/^Makefile$/"],
+            "matchStrings": [
+                "\\$\\{ALPINE_TAG:-(?<currentValue>[^@\\s}]+)@(?<currentDigest>sha256:[a-f0-9]+)\\}"
+            ],
+            "depNameTemplate": "alpine",
+            "datasourceTemplate": "docker",
+            "versioningTemplate": "docker"
+        }
     ],
     //
     // Preserve dependency tracking and pinning before applying maintenance policy.
@@ -47,7 +70,7 @@
             "matchManagers": ["pre-commit"]
         },
         {
-            "matchManagers": ["docker-compose", "dockerfile"],
+            "matchManagers": ["docker-compose", "dockerfile", "custom.regex"],
             "pinDigests": true
         },
         {
@@ -56,7 +79,7 @@
         },
         {
             "groupName": "Container images",
-            "matchManagers": ["docker-compose", "dockerfile"]
+            "matchManagers": ["docker-compose", "dockerfile", "custom.regex"]
         },
         {
             "groupName": "Zensical dependencies",

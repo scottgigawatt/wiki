@@ -43,6 +43,29 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
         with:
           persist-credentials: false
-      - run: docker compose --env-file example.env config --quiet
-      - run: docker compose --env-file example.env build
-      - run: docker compose --env-file example.env run --rm --no-deps zensical build --clean
+      - name: Select public Compose defaults
+        run: cp example.env .env
+      - name: Validate the runtime and build overlay
+        run: |
+          make config COMPOSE_CONFIG_OPTIONS=--quiet
+          docker compose --env-file example.env -f docker-compose.yml -f docker-compose.build.yml --profile tools config --quiet
+      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1  # v4
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069  # v4.4.1
+      - name: Build the static runtime
+        run: make build
+      - name: Test static runtime and guarded site export
+        run: |
+          sh test/helpers/test-runtime.sh wiki:local wiki
+          python3 test/helpers/test-site-export.py
+      - uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
+        with:
+          image-ref: wiki:local
+          format: table
+          vuln-type: os,library
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: 1
+      - name: Check all image platforms and export the docs
+        run: |
+          make build-platforms
+          make docs
