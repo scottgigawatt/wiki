@@ -1,0 +1,105 @@
+<!--
+  Copyright 2025-2026 Scott Gigawatt
+
+  SPDX-License-Identifier: Apache-2.0
+
+  orbit.svg: Original Celestial Codex artwork for SVG and WebGL.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 660" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+  <!-- Draw stars directly so instant navigation only rewrites page links. -->
+  <g class="stars" fill="currentColor" stroke="none">
+    <path transform="translate(69 232)" d="M0-10Q1 0 8 0Q0 1 0 10Q-1 0-8 0Q0-1 0-10Z"/>
+    <path transform="translate(128 162)" d="M0-10Q1 0 8 0Q0 1 0 10Q-1 0-8 0Q0-1 0-10Z"/>
+    <path transform="translate(197 171)" d="M0-10Q1 0 8 0Q0 1 0 10Q-1 0-8 0Q0-1 0-10Z"/>
+    <path transform="translate(230 83)" d="M0-10Q1 0 8 0Q0 1 0 10Q-1 0-8 0Q0-1 0-10Z"/>
+    <path transform="translate(291 114)" d="M0-10Q1 0 8 0Q0 1 0 10Q-1 0-8 0Q0-1 0-10Z"/>
+    <path transform="translate(608 91)" d="M0-10Q1 0 8 0Q0 1 0 10Q-1 0-8 0Q0-1 0-10Z"/>
+    <path transform="translate(720 133)" d="M0-10Q1 0 8 0Q0 1 0 10Q-1 0-8 0Q0-1 0-10Z"/>
+    <path transform="translate(698 171)" d="M0-10Q1 0 8 0Q0 1 0 10Q-1 0-8 0Q0-1 0-10Z"/>
+    <path transform="translate(581 591)" d="M0-10Q1 0 8 0Q0 1 0 10Q-1 0-8 0Q0-1 0-10Z"/>
+    <path transform="translate(676 537)" d="M0-10Q1 0 8 0Q0 1 0 10Q-1 0-8 0Q0-1 0-10Z"/>
+    <path transform="translate(642 486)" d="M0-10Q1 0 8 0Q0 1 0 10Q-1 0-8 0Q0-1 0-10Z"/>
+    <path transform="translate(722 456)" d="M0-10Q1 0 8 0Q0 1 0 10Q-1 0-8 0Q0-1 0-10Z"/>
+    <path transform="translate(88 555)" d="M0-10Q1 0 8 0Q0 1 0 10Q-1 0-8 0Q0-1 0-10Z"/>
+    <path transform="translate(196 584)" d="M0-10Q1 0 8 0Q0 1 0 10Q-1 0-8 0Q0-1 0-10Z"/>
+    <path transform="translate(311 621)" d="M0-10Q1 0 8 0Q0 1 0 10Q-1 0-8 0Q0-1 0-10Z"/>
+    <path transform="translate(462 54)" d="M0-10Q1 0 8 0Q0 1 0 10Q-1 0-8 0Q0-1 0-10Z"/>
+    <path transform="translate(357 94)" d="M0-10Q1 0 8 0Q0 1 0 10Q-1 0-8 0Q0-1 0-10Z"/>
+    <path transform="translate(87 378)" d="M0-10Q1 0 8 0Q0 1 0 10Q-1 0-8 0Q0-1 0-10Z"/>
+    <path transform="translate(711 285)" d="M0-10Q1 0 8 0Q0 1 0 10Q-1 0-8 0Q0-1 0-10Z"/>
+    <path transform="translate(389 588)" d="M0-10Q1 0 8 0Q0 1 0 10Q-1 0-8 0Q0-1 0-10Z"/>
+  </g>
+  <!-- Constellations form a stationary background behind the orbiting lights. -->
+  <g class="backdrop">
+    <path d="M83 563h1M651 267h1M565 136h1M696 315h1M723 440h1M672 260h1M35 229h1M621 118h1M672 284h1M217 516h1M424 525h1M391 38h1M87 48h1M570 438h1M690 80h1M478 531h1M114 477h1M67 132h1M188 55h1M723 167h1M48 631h1M97 178h1M333 573h1M644 576h1M643 276h1M547 161h1M97 395h1M663 185h1M47 514h1M762 315h1M569 434h1M324 551h1M77 619h1M141 165h1M748 187h1M599 96h1M216 78h1M560 135h1M207 584h1M200 425h1M44 386h1M741 482h1M744 178h1M185 73h1M535 76h1M755 164h1M730 132h1M620 500h1M207 604h1M212 533h1M174 362h1M622 618h1M95 425h1M128 109h1M581 101h1M701 508h1M249 567h1M521 509h1M716 92h1M319 571h1M115 612h1M707 50h1M506 164h1M327 82h1M553 155h1M585 34h1M625 317h1M581 539h1M127 434h1M630 365h1M391 69h1M723 580h1M668 584h1M79 380h1M134 290h1M657 593h1M130 379h1M240 65h1M692 583h1M705 340h1M703 142h1M699 94h1M88 366h1M226 195h1M341 109h1M188 116h1M520 574h1M692 436h1M94 138h1M680 615h1M656 456h1M628 186h1M441 30h1M73 306h1M134 566h1M77 420h1M676 50h1M629 46h1M155 446h1M632 162h1M610 392h1M215 572h1M185 475h1M303 510h1M112 502h1M748 78h1M601 423h1M228 204h1M164 566h1M393 27h1M46 259h1M617 262h1M617 157h1M691 300h1M208 303h1M249 121h1" stroke-width="2.5"/>
+    <path d="M69 232L128 162L197 171L230 83L291 114M549 64L608 91L661 74L720 133L698 171M546 551L581 591L676 537L642 486L722 456M88 555L166 526L196 584L265 565L311 621"/>
+    <circle cx="400" cy="330" r="251" stroke-dasharray="1 8"/>
+    <path d="M400 32V104M400 555V628M102 330H178M622 330H698"/>
+  </g>
+  <g class="traces">
+    <g class="outline">
+      <path d="M222 330a178 178 0 1 0 356 0a178 178 0 1 0 -356 0Z"/>
+      <path d="M228 330a172 172 0 1 0 344 0a172 172 0 1 0 -344 0Z"/>
+    </g>
+    <g class="fine detail">
+      <path d="M272 206C308 220 398 182 419 153"/>
+      <path d="M255 226C304 248 412 178 444 158"/>
+      <path d="M247 239C300 260 422 183 458 162"/>
+      <path d="M232 271C290 278 449 211 491 177"/>
+      <path d="M228 284C285 279 462 231 502 184"/>
+      <path d="M226 295C284 286 469 241 511 191"/>
+      <path d="M223 314C287 313 477 246 525 204"/>
+      <path d="M222 326C293 336 480 243 533 212"/>
+      <path d="M222 335C296 350 483 247 540 220"/>
+      <path d="M223 345C294 351 490 262 545 227"/>
+      <path d="M226 368C295 361 506 295 558 247"/>
+      <path d="M229 379C296 366 512 311 562 257"/>
+      <path d="M231 387C301 380 513 314 566 265"/>
+      <path d="M236 399C310 405 513 313 570 278"/>
+      <path d="M244 416C320 429 515 323 575 295"/>
+      <path d="M247 421C321 430 519 334 576 301"/>
+      <path d="M263 444C330 442 528 373 578 329"/>
+      <path d="M276 458C337 448 533 400 577 349"/>
+      <path d="M284 465C344 458 532 407 576 359"/>
+      <path d="M312 485C369 492 526 426 567 392"/>
+      <path d="M321 490C380 508 521 425 563 402"/>
+      <path d="M343 499C395 519 516 444 552 423"/>
+      <path d="M377 507C415 519 509 480 531 450"/>
+    </g>
+    <g class="metal detail">
+      <path d="M222 326A327 75 -20 1 0 534 213"/>
+      <path d="M222 339A294 64 -20 1 0 542 223"/>
+      <path d="M224 355A261 49 -20 1 0 551 236"/>
+    </g>
+    <g class="accent trim fine">
+      <path d="M222 330A319 72 -20 1 0 536 215"/>
+      <path d="M222 335A303 68 -20 1 0 539 219"/>
+      <path d="M223 346A283 58 -20 1 0 546 228"/>
+      <path d="M225 360A253 44 -20 1 0 554 240"/>
+      <path d="M226 367A231 38 -20 1 0 557 247"/>
+      <path d="M234 265C291 271 445 209 485 174"/>
+      <path d="M292 471C354 475 528 407 574 369"/>
+    </g>
+    <g class="trail accent">
+      <path d="M78 480a355 110 -25 1 0 643 -300a355 110 -25 1 0 -643 300Z"/>
+      <path d="M85 477a348 104 -25 1 0 631 -294a348 104 -25 1 0 -631 294Z"/>
+      <path d="M89 475a343 100 -25 1 0 622 -290a343 100 -25 1 0 -622 290Z"/>
+    </g>
+    <g class="trail metal">
+      <path d="M188 125a295 221 44 1 0 424 410a295 221 44 1 0 -424 -410Z"/>
+      <path d="M194 131a287 213 44 1 0 413 399a287 213 44 1 0 -413 -399Z"/>
+    </g>
+    <g class="trim accent">
+      <path d="M528 104a32 32 0 1 0 64 0a32 32 0 1 0 -64 0Z"/>
+      <path d="M534 104a26 26 0 1 0 52 0a26 26 0 1 0 -52 0Z"/>
+      <path d="M539 107Q561 122 581 109M542 94Q562 107 582 97"/>
+      <path d="M131 406a15 15 0 1 0 30 0a15 15 0 1 0 -30 0Z"/>
+      <path d="M606 502a12 12 0 1 0 24 0a12 12 0 1 0 -24 0Z"/>
+    </g>
+    <g class="finish metal">
+      <path d="M281 305a36 11 -20 1 0 68 -25a36 11 -20 1 0 -68 25Z"/>
+      <path d="M295 300a21 6 -20 1 0 39 -14a21 6 -20 1 0 -39 14Z"/>
+      <path d="M133 267L179 250M150 243L161 274M639 389L668 378M649 370L658 397"/>
+    </g>
+  </g>
+</svg>
