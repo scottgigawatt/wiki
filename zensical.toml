@@ -27,7 +27,7 @@ extra_javascript = [
 
 nav = [
   { "Home" = "index.md" },
-  { "Getting started" = [
+  { "Start here" = [
     "general/index.md",
     { "Using Zensical" = [
       "mkdocs/index.md",
@@ -179,7 +179,7 @@ enable_creation_date = true
 # Export each article and keep public absolute links when copied.
 #
 [project.plugins.llmstxt.sections]
-"Getting started" = ["index.md", "general/*.md", "mkdocs/*.md"]
+"Start here" = ["index.md", "general/*.md", "mkdocs/*.md"]
 "Synology reference" = ["reference/index.md", "reference/synology/*.md"]
 "Projects and hosting" = ["github/*.md", "hosting/*.md"]
 

@@ -6,6 +6,7 @@ hide:
   - navigation
   - toc
   - path
+  - footer
 landing: true
 ---
 
