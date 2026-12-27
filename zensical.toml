@@ -162,6 +162,16 @@ link = "mailto:scottgigawatt@gmail.com"
 name = "Email Scott Gigawatt"
 
 #
+# Keep top navigation icons independent of each section's first article.
+#
+[project.extra.nav_icons]
+"Home" = "material/home"
+"Start here" = "material/rocket-launch"
+"Reference" = "material/bookshelf"
+"GitHub" = "material/github"
+"Hosting" = "material/home-heart"
+
+#
 # Credit authors and co-authors without exposing their email addresses.
 #
 [project.plugins.git-authors]
