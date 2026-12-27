@@ -6,15 +6,19 @@ hide:
   - navigation
   - toc
   - path
+landing: true
 ---
 
-<section class="celestial-home" aria-labelledby="_1">
-  <h1 id="_1">
-    <img src="assets/images/banners/banner_light_3.png" alt="Celestial Codex" width="4096" height="512" />
-  </h1>
-  <p>Synology notes, self-hosted media guides, and Scott Gigawatt's projects.</p>
-  <nav aria-label="Explore Celestial Codex">
-    <a href="reference/">Browse the reference</a>
-    <a href="github/">Explore GitHub projects</a>
-  </nav>
-</section>
+<div class="landing-copy" markdown="1">
+
+Celestial Codex
+{ .landing-name }
+
+# The universe, *with footnotes.* { #_1 }
+
+Explore Scott Gigawatt’s Synology notes, self-hosted media guides, and open source projects.
+
+[Browse the reference](reference/index.md){ .landing-primary }
+[GitHub projects](github/index.md){ .landing-secondary }
+
+</div>
